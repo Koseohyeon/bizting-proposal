@@ -158,7 +158,7 @@ export function Skt() {
         <div className="head">
           <div>
             <Reveal className="badge"><MediaLogo k="skt" /><span className="rec">비즈팅 추천</span></Reveal>
-            <Reveal as="h2" delay={1} className="h2">단말기 특성의 압도적인 타겟팅,<br /><em>SKT 비즈팅</em></Reveal>
+            <Reveal as="h2" delay={1} className="h2">단말기 특성의 압도적인 타겟팅,<br /><em>SKT 타겟팅</em></Reveal>
             <Reveal as="p" delay={2} className="lead"><Lines text={'단말기 데이터 특성을 살려 실시간 위치, 웹·앱 접속 이력, 통화 이력,\n오프라인 방문 이력, 관심사 등 세밀한 타겟팅이 가능합니다.'} /></Reveal>
           </div>
           <div className="big1700" ref={ref}><Counter to={1700} run={inView} />만+<small>SKT 마케팅 수신 동의 고객</small></div>

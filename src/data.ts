@@ -106,7 +106,7 @@ export const INDUSTRIES: { key: Industry | 'all'; label: string }[] = [
   { key: 'exhibit', label: '전시' },
   { key: 'drive', label: '시승 모집' },
   { key: 'travel', label: '여행·앱' },
-  { key: 'shop', label: '쇼핑·카페' },
+  { key: 'shop', label: '쇼핑·백화점' },
 ]
 
 export interface SplitResult { title: string; read: number; react: number }
@@ -123,22 +123,22 @@ export interface CaseItem {
   pending?: boolean
 }
 
-/** 성과·타겟 조건이 아직 없는 사례 카드 */
-function pendingCase(industry: Industry, tag: string, title: string, cta: string, image: string, challenge: string): CaseItem {
+/** 성과는 있지만 발송일은 아직 정리 전인 사례 카드 (스토리 칸은 화면에 숨김) */
+function resultCase(industry: Industry, tag: string, title: string, cta: string, image: string, challenge: string,
+  channel: string, target: string, read: number, react: number): CaseItem {
   return {
-    industry, tag, title, image, pending: true,
-    channel: 'SKT · 타겟 조건 입력 예정',
-    meta: `발송일 입력 예정 · 메시지 버튼 「${cta}」`,
-    split: [{ title: '타겟 조건 입력 예정', read: 0, react: 0 }],
-    story: { challenge, bizting: '타겟 조건 입력 예정', result: '성과 입력 예정' },
+    industry, tag, title, image, channel,
+    meta: `메시지 버튼 「${cta}」`,
+    split: [{ title: target, read, react }],
+    story: { challenge, bizting: target, result: `읽음률 ${read}% · 반응률 ${react}%` },
   }
 }
 
 export const CASES: CaseItem[] = [
   {
     industry: 'health', tag: '건강기능식품', channel: 'SKT · 실시간 체류 위치',
-    title: 'H사 · 명절 선물 프로모션',
-    meta: '발송 2026.08.27 ~ 08.30 · 43개 캠페인으로 나눠 발송',
+    title: '명절 선물 프로모션',
+    meta: '발송 2026.08.27 ~ 08.30',
     image: 'assets/case_health.jpg',
     split: [
       { title: '터미널·역 주변 실시간 체류', read: 68.4, react: 3.25 },
@@ -151,7 +151,7 @@ export const CASES: CaseItem[] = [
   },
   {
     industry: 'survey', tag: '설문조사 · 지자체', channel: 'SKT · 추정 거주지 + 실시간 체류',
-    title: 'G시 · 시민 인식 설문조사',
+    title: '시민 인식 설문조사',
     meta: '발송 2026.12.02 · 두 가지 타겟으로 나눠 발송',
     image: 'assets/case_survey.jpg',
     split: [
@@ -166,28 +166,35 @@ export const CASES: CaseItem[] = [
   },
   {
     industry: 'franchise', tag: '프랜차이즈 · 가맹점 모집', channel: 'SKT · 타겟 조건 입력 예정',
-    title: 'F사 · 치킨 브랜드 가맹점 모집',
-    meta: '발송일 입력 예정',
+    title: '치킨 브랜드 가맹점 모집',
+    meta: '메시지 링크 「창업 혜택 및 출점 가능 지역 확인하기」',
     image: 'assets/case_franchise.jpg',
-    pending: true,
     split: [
-      { title: '타겟 조건 입력 예정', read: 0, react: 0 },
+      { title: '타겟 조건 입력 예정', read: 57.26, react: 2.85 },
     ],
     story: {
       challenge: '창업에 관심 있는 예비 점주를 찾아 가맹 상담으로 연결해야 했습니다.',
       bizting: '타겟 조건 입력 예정',
-      result: '성과 입력 예정',
+      result: '읽음률 57.26% · 반응률 2.85%',
     },
   },
-  // ↓ 실제 발송 메시지만 있고 타겟 조건·성과는 아직 정리 전인 사례. 값이 생기면 pendingCase 대신 위 형식으로 바꿔 넣으세요.
-  pendingCase('estate', '분양', '아파트 단지 분양 · 모델하우스 방문예약', '방문예약하기', 'assets/ex_estate.jpg', '분양 단지를 알리고 모델하우스 방문 예약을 받아야 했습니다.'),
-  pendingCase('medical', '의료 · 안과/피부과', '신규 개원 첫 방문 웰컴 이벤트', '이벤트 자세히 보기 · 전화 문의', 'assets/ex_clinic.jpg', '신규 개원을 알리고 첫 방문 고객을 모아야 했습니다.'),
-  pendingCase('medical', '의료 · 치과', '공휴일·야간 진료 혜택 안내', '홈페이지 바로 가기 · 전화 문의', 'assets/ex_dental.jpg', '공휴일·야간 진료를 알려 평일 낮에 오기 어려운 고객을 모아야 했습니다.'),
-  pendingCase('beauty', '뷰티 · 속눈썹', '첫 방문 1만 원 할인 이벤트', '방문 예약 링크', 'assets/ex_beauty.jpg', '첫 방문 할인으로 신규 고객 예약을 받아야 했습니다.'),
-  pendingCase('exhibit', '전시', '무료 전시 관람 안내', '자세히 보기', 'assets/ex_exhibit.jpg', '무료 전시를 알려 관람객을 모아야 했습니다.'),
-  pendingCase('drive', '시승 모집 · 자동차', '전시장 시승 행사 참여 모집', '시승 신청', 'assets/ex_drive.jpg', '전시장 시승 행사에 참여할 고객을 모집해야 했습니다.'),
-  pendingCase('travel', '여행 · 앱', '항공권 특가 비교 서비스 안내', '앱에서 가격 보기', 'assets/ex_travel.jpg', '항공권 가격 비교 앱을 알리고 앱 이용을 늘려야 했습니다.'),
-  pendingCase('shop', '쇼핑 · 카페', '겨울 할인 · 카카오톡 채널 추가 이벤트', '채널 추가하기', 'assets/ex_cafe.jpg', '겨울 할인을 알리고 카카오톡 채널 친구를 늘려야 했습니다.'),
+  // ↓ resultCase: 성과 있음(발송일 정리 전)
+  resultCase('estate', '분양', '아파트 단지 분양 · 모델하우스 방문예약', '방문예약하기', 'assets/ex_estate.jpg', '분양 단지를 알리고 모델하우스 방문 예약을 받아야 했습니다.',
+    'SKT · 추정 거주지', 'C시 거주 추정 고객', 68.84, 1.87),
+  resultCase('medical', '의료 · 안과/피부과', '신규 개원 첫 방문 웰컴 이벤트', '이벤트 자세히 보기 · 전화 문의', 'assets/ex_clinic.jpg', '신규 개원을 알리고 첫 방문 고객을 모아야 했습니다.',
+    'SKT · 타겟 조건 입력 예정', '타겟 조건 입력 예정', 61.98, 2.15),
+  resultCase('medical', '의료 · 치과', '공휴일·야간 진료 혜택 안내', '홈페이지 바로 가기 · 전화 문의', 'assets/ex_dental.jpg', '공휴일·야간 진료를 알려 평일 낮에 오기 어려운 고객을 모아야 했습니다.',
+    'SKT · 통화 이력', '경쟁 치과 병원 통화 이력 고객', 60.27, 2.47),
+  resultCase('beauty', '뷰티 · 속눈썹', '첫 방문 1만 원 할인 이벤트', '방문 예약 링크', 'assets/ex_beauty.jpg', '첫 방문 할인으로 신규 고객 예약을 받아야 했습니다.',
+    'SKT · 추정 거주지 + 성·연령', '매장 인근 거주 추정 30~50대 여성', 65.77, 6.99),
+  resultCase('exhibit', '전시', '무료 전시 관람 안내', '자세히 보기', 'assets/ex_exhibit.jpg', '무료 전시를 알려 관람객을 모아야 했습니다.',
+    'SKT · 실시간 체류 위치', '전시장 1km 내 10분 이상 실시간 체류', 49.77, 7.17),
+  resultCase('drive', '시승 모집 · 자동차', '전시장 시승 행사 참여 모집', '시승 신청', 'assets/ex_drive.jpg', '전시장 시승 행사에 참여할 고객을 모집해야 했습니다.',
+    'SKT · 추정 거주지 + 연령 + 앱/웹 이용', '서울 거주 35~59세 · 수입차 브랜드 앱/웹 이용 고객', 57.70, 2.23),
+  resultCase('travel', '여행 · 앱', '항공권 특가 비교 서비스 안내', '앱에서 가격 보기', 'assets/ex_travel.jpg', '항공권 가격 비교 앱을 알리고 앱 이용을 늘려야 했습니다.',
+    'SKT · 성·연령 + 앱/웹 이용', '20~40세 · 타 여행 앱 방문 고객 (자사 이용자 제외)', 59.91, 5.41),
+  resultCase('shop', '쇼핑 · 백화점', '백화점 방문 유도 · 겨울 할인 이벤트', '채널 추가하기', 'assets/ex_cafe.jpg', '겨울 할인을 알려 백화점 방문을 늘려야 했습니다.',
+    'SKT · 타겟 조건 입력 예정', '타겟 조건 입력 예정', 59.80, 10.08),
 ]
 
 // ───────── 실시간 리포트 ─────────

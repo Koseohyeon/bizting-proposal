@@ -18,7 +18,7 @@ function CaseCard({ c }: { c: CaseItem }) {
   return (
     <article ref={ref} className={`case rv${inView ? ' in' : ''}`}>
       <div className="pf">
-        <div className="vp"><img src={c.image} alt={`${c.tag} 발송 메시지(블라인드 처리)`} /></div>
+        <div className="vp"><img src={c.image} alt={`${c.tag} 발송 메시지`} /></div>
         <span className="hint">↕ 마우스를 올려 전체 보기</span>
       </div>
       <div>
@@ -35,7 +35,7 @@ function CaseCard({ c }: { c: CaseItem }) {
               <h6>{x.title}</h6>
               <div className="bars">
                 <Rate label="읽음률" value={x.read} pct={x.read} run={inView} pending={c.pending} />
-                <Rate label="반응률" value={x.react} pct={x.react * 10} run={inView} pending={c.pending} alt />
+                <Rate label="반응률" value={x.react} pct={x.react} run={inView} pending={c.pending} alt />
               </div>
             </div>
           ))}
@@ -76,7 +76,7 @@ export function Cases() {
         <SectionHead
           eyebrow="06 · References"
           title={<>업종을 가리지 않고<br /><em>결과로 증명</em>했습니다</>}
-          lead={'다양한 업종의 광고주가 비즈팅으로 고객을 찾고 있습니다.\n아래는 업종별 대표 사례 일부입니다. (고객사명·브랜드·연락처·링크는 블라인드 처리)'}
+          lead={'다양한 업종의 광고주가 비즈팅으로 고객을 찾고 있습니다.\n아래는 업종별 대표 사례 일부입니다.'}
         />
 
         <Reveal className="filters">
@@ -105,7 +105,10 @@ export function Cases() {
           <a href={CONTACT.meetingMail} className="btn pri">업종별 사례 요청하기 →</a>
         </Reveal>
 
-        <p className="note">읽음률 =읽음 수 ÷ 발송 성공 건수 · 반응률 = 클릭 수 ÷ 발송 성공 건수 · 반응률 막대는 10%를 가득 찬 막대로 그렸습니다. 업종·집행일·대상 조건·혜택에 따라 결과는 달라질 수 있습니다.</p>
+        <p className="note">
+          *읽음률: 메시지를 열어본 비율<br />
+          *반응률(클릭률): 메시지 본문 내 URL 혹은 버튼을 클릭한 비율
+        </p>
       </div>
     </section>
   )
