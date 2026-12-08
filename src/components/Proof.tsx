@@ -40,6 +40,12 @@ function CaseCard({ c }: { c: CaseItem }) {
             </div>
           ))}
         </div>
+        {c.conds && (
+          <dl className="conds">
+            <dt>타겟 조건</dt>
+            {c.conds.map(([k, v]) => <dd key={k}><b>{k}</b><span>{v}</span></dd>)}
+          </dl>
+        )}
         {/* CHALLENGE · BIZTING · RESULT 카드는 숨김 (읽음률·반응률만 표시). 데이터는 data.ts에 그대로 둠
         <div className="story">
           <div><h6>CHALLENGE</h6><p>{c.story.challenge}</p></div>
@@ -59,15 +65,15 @@ const counts = Object.fromEntries(
 
 /** 처음에 보여 줄 사례 수, 더보기 한 번에 늘어나는 수 */
 const PAGE = 2
-/** PDF에 싣는 사례 수 (CASES 앞에서부터) */
-const PRINT_CASES = 3
+/** PDF에 싣는 사례: data.ts에서 print 값이 있는 것만, 그 순서대로 */
+const PRINT_LIST = CASES.filter((c) => c.print).sort((a, b) => (a.print ?? 0) - (b.print ?? 0))
 
 export function Cases() {
   const [filter, setFilter] = useState<Industry | 'all'>('all')
   const [shown, setShown] = useState(PAGE)
   const list = CASES.filter(match(filter))
-  // PDF(인쇄)에는 대표 사례 3개만 한 쪽에 싣는다
-  const visible = PRINT ? list.slice(0, PRINT_CASES) : list.slice(0, shown)
+  // PDF(인쇄)에는 고른 대표 사례 3개만 한 쪽에 싣는다
+  const visible = PRINT ? PRINT_LIST : list.slice(0, shown)
   const rest = list.length - visible.length
 
   return (

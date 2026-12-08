@@ -184,6 +184,11 @@ section{position:relative}
 .split .bars .f{height:100%;width:0;border-radius:99px;background:var(--blue);transition:width 1.4s}
 .split .bars .f.alt{background:var(--blue3)}
 .split .bars .r b{width:52px;text-align:right;color:var(--ink);font-weight:600}
+.conds{border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;display:grid;gap:7px;margin:0 0 4px}
+.conds dt{font-size:11.5px;letter-spacing:.12em;color:var(--blue);font-weight:700}
+.conds dd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.5}
+.conds dd b{color:var(--ink);font-weight:600}
+.conds dd span{color:var(--body)}
 .ph{border:1.5px dashed var(--line);border-radius:36px;padding:50px;text-align:center;color:var(--muted)}
 .ph b{display:block;font-size:19px;color:var(--ink);font-weight:600;margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -365,7 +370,9 @@ footer{background:var(--blue);color:#cfdbf5;font-size:12px;text-align:center;pad
   .case .pf .vp{border-radius:20px}
   .case .ind,.case h3,.case .meta2{grid-column:2}
   .case h3{font-size:20px;margin:0}
-  .case .split,.case .story{grid-column:1/-1;margin:0}
+  .case .split,.case .story,.case .conds{grid-column:1/-1;margin:0}
+  .conds{padding:10px 14px;gap:5px;border-radius:14px}
+  .conds dd{grid-template-columns:76px minmax(0,1fr);font-size:12.5px}
   .case .story{grid-template-columns:minmax(0,1fr);gap:8px}
   .case .story div{padding:10px 14px;border-radius:14px}
   .case .story p{font-size:13px}

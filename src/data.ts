@@ -122,13 +122,18 @@ export interface CaseItem {
   split: SplitResult[]
   story: { challenge: string; bizting: string; result: string }
   pending?: boolean
+  /** 상세 타겟 조건 [구분, 내용] */
+  conds?: [string, string][]
+  /** PDF에 싣는 순서 (값이 있는 사례만 PDF에 들어감) */
+  print?: number
 }
 
 /** 성과는 있지만 발송일은 아직 정리 전인 사례 카드 (스토리 칸은 화면에 숨김) */
 function resultCase(industry: Industry, tag: string, title: string, cta: string, image: string, challenge: string,
-  channel: string, target: string, read: number, react: number): CaseItem {
+  channel: string, target: string, read: number, react: number,
+  opts: { conds?: [string, string][]; print?: number } = {}): CaseItem {
   return {
-    industry, tag, title, image, channel,
+    industry, tag, title, image, channel, ...opts,
     meta: `메시지 버튼 「${cta}」`,
     split: [{ title: target, read, react }],
     story: { challenge, bizting: target, result: `읽음률 ${read}% · 반응률 ${react}%` },
@@ -144,6 +149,7 @@ export const CASES: CaseItem[] = [
     split: [
       { title: '터미널·역 주변 실시간 체류', read: 68.4, react: 3.25 },
     ],
+    conds: [['실시간 위치', '터미널·역 등 이동이 많은 장소 주변에 머무는 고객']],
     story: {
       challenge: '명절 대목, 선물을 고민하는 고객에게 할인·적립 혜택을 빠르게 알려야 했습니다.',
       bizting: '터미널·역 등 이동이 많은 장소 주변에 머문 고객을 실시간으로 골라 일정별로 나눠 보냈습니다.',
@@ -159,6 +165,7 @@ export const CASES: CaseItem[] = [
       { title: 'G시 거주 추정 고객', read: 60.9, react: 4.36 },
       { title: 'G시 반경 3km 실시간 체류', read: 61.2, react: 4.74 },
     ],
+    conds: [['추정 거주지', 'G시에 사는 것으로 추정되는 고객'], ['실시간 위치', 'G시 반경 3km 안에 머무는 고객']],
     story: {
       challenge: '지역 주민만 대상으로 짧은 기간에 설문 응답을 모아야 했습니다.',
       bizting: '추정 거주지 타겟과 실시간 체류 타겟을 함께 써서 주민과 지역 방문객을 모두 찾았습니다.',
@@ -166,36 +173,46 @@ export const CASES: CaseItem[] = [
     },
   },
   {
-    industry: 'franchise', tag: '프랜차이즈 · 가맹점 모집', channel: 'SKT · 타겟 조건 입력 예정',
-    title: '치킨 브랜드 가맹점 모집',
+    industry: 'franchise', tag: '프랜차이즈', channel: 'SKT · 통화 이력',
+    title: '프랜차이즈 가맹점 모집',
     meta: '메시지 링크 「창업 혜택 및 출점 가능 지역 확인하기」',
     image: 'assets/case_franchise.jpg',
     split: [
-      { title: '타겟 조건 입력 예정', read: 57.26, react: 2.85 },
+      { title: '경쟁 브랜드 가맹 문의 통화 이력', read: 57.26, react: 2.85 },
     ],
+    conds: [['통화 이력', '경쟁 프랜차이즈 브랜드의 가맹 모집 번호로 통화한 고객']],
+    print: 3,
     story: {
       challenge: '창업에 관심 있는 예비 점주를 찾아 가맹 상담으로 연결해야 했습니다.',
-      bizting: '타겟 조건 입력 예정',
+      bizting: '경쟁 프랜차이즈 브랜드의 가맹 모집 번호로 통화한 고객에게 보냈습니다.',
       result: '읽음률 57.26% · 반응률 2.85%',
     },
   },
   // ↓ resultCase: 성과 있음(발송일 정리 전)
   resultCase('estate', '분양', '아파트 단지 분양 · 모델하우스 방문예약', '방문예약하기', 'assets/ex_estate.jpg', '분양 단지를 알리고 모델하우스 방문 예약을 받아야 했습니다.',
-    'SKT · 추정 거주지', 'C시 거주 추정 고객', 68.84, 1.87),
+    'SKT · 추정 거주지', 'C시 거주 추정 고객', 68.84, 1.87,
+    { conds: [['추정 거주지', '분양 단지가 있는 C시에 사는 것으로 추정되는 고객']] }),
   resultCase('medical', '의료 · 안과/피부과', '신규 개원 첫 방문 웰컴 이벤트', '이벤트 자세히 보기 · 전화 문의', 'assets/ex_clinic.jpg', '신규 개원을 알리고 첫 방문 고객을 모아야 했습니다.',
-    'SKT · 타겟 조건 입력 예정', '타겟 조건 입력 예정', 61.98, 2.15),
+    'SKT · 통화 이력', '경쟁 병원 통화 이력 고객', 61.98, 2.15,
+    { conds: [['통화 이력', '경쟁 안과·피부과 병원 대표번호로 통화한 고객']] }),
   resultCase('medical', '의료 · 치과', '공휴일·야간 진료 혜택 안내', '홈페이지 바로 가기 · 전화 문의', 'assets/ex_dental.jpg', '공휴일·야간 진료를 알려 평일 낮에 오기 어려운 고객을 모아야 했습니다.',
-    'SKT · 통화 이력', '경쟁 치과 병원 통화 이력 고객', 60.27, 2.47),
+    'SKT · 통화 이력', '경쟁 치과 병원 통화 이력 고객', 60.27, 2.47,
+    { conds: [['통화 이력', '경쟁 치과 병원 대표번호로 통화한 고객']] }),
   resultCase('beauty', '뷰티 · 속눈썹', '첫 방문 1만 원 할인 이벤트', '방문 예약 링크', 'assets/ex_beauty.jpg', '첫 방문 할인으로 신규 고객 예약을 받아야 했습니다.',
-    'SKT · 추정 거주지 + 성·연령', '매장 인근 거주 추정 30~50대 여성', 65.77, 6.99),
+    'SKT · 추정 거주지 + 성·연령', '매장 인근 거주 추정 30~50대 여성', 65.77, 6.99,
+    { conds: [['성별 · 연령', '여성 · 30~50대'], ['추정 거주지', '매장이 있는 시·군·동에 사는 것으로 추정되는 고객']] }),
   resultCase('exhibit', '전시', '무료 전시 관람 안내', '자세히 보기', 'assets/ex_exhibit.jpg', '무료 전시를 알려 관람객을 모아야 했습니다.',
-    'SKT · 실시간 체류 위치', '전시장 1km 내 10분 이상 실시간 체류', 49.77, 7.17),
+    'SKT · 실시간 체류 위치', '전시장 1km 내 10분 이상 실시간 체류', 49.77, 7.17,
+    { conds: [['실시간 위치', '전시장 반경 1km 안에 10분 이상 머무는 고객']] }),
   resultCase('drive', '시승 모집 · 자동차', '전시장 시승 행사 참여 모집', '시승 신청', 'assets/ex_drive.jpg', '전시장 시승 행사에 참여할 고객을 모집해야 했습니다.',
-    'SKT · 추정 거주지 + 연령 + 앱/웹 이용', '서울 거주 35~59세 · 수입차 브랜드 앱/웹 이용 고객', 57.70, 2.23),
+    'SKT · 추정 거주지 + 연령 + 앱/웹 이용', '서울 거주 35~59세 · 수입차 브랜드 앱/웹 이용 고객', 57.70, 2.23,
+    { conds: [['추정 거주지', '서울'], ['연령', '35~59세'], ['앱/웹 이용', '벤츠·렉서스·아우디·BMW MINI 등 수입차 브랜드 앱·웹 이용 고객']] }),
   resultCase('travel', '여행 · 앱', '항공권 특가 비교 서비스 안내', '앱에서 가격 보기', 'assets/ex_travel.jpg', '항공권 가격 비교 앱을 알리고 앱 이용을 늘려야 했습니다.',
-    'SKT · 성·연령 + 앱/웹 이용', '20~40세 · 타 여행 앱 방문 고객 (자사 이용자 제외)', 59.91, 5.41),
+    'SKT · 성·연령 + 앱/웹 이용', '20~40세 · 타 여행 앱 방문 고객 (자사 이용자 제외)', 59.91, 5.41,
+    { print: 1, conds: [['성별 · 연령', '20~40세 남녀'], ['앱/웹 이용', '스카이스캐너·트립닷컴 등 항공권·여행 앱을 이용한 고객'], ['제외', '자사 서비스에 이미 접속한 고객']] }),
   resultCase('shop', '쇼핑 · 백화점', '백화점 방문 유도 · 겨울 할인 이벤트', '채널 추가하기', 'assets/ex_cafe.jpg', '겨울 할인을 알려 백화점 방문을 늘려야 했습니다.',
-    'SKT · 타겟 조건 입력 예정', '타겟 조건 입력 예정', 59.80, 10.08),
+    'SKT · 실시간 체류 위치', '백화점 500m 내 10분 이상 실시간 체류', 59.80, 10.08,
+    { print: 2, conds: [['실시간 위치', '백화점 인근 500m 안에 10분 이상 머무는 고객']] }),
 ]
 
 // ───────── 실시간 리포트 ─────────
