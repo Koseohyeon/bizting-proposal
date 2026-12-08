@@ -44,7 +44,8 @@ export const STRENGTHS = [
   { t: '5개 매체 공식 채널 발송', d: '통신사 · 카드사 · 포인트사 · 앱의 공식 채널로 발송되어, 신뢰성이 높습니다.' },
 ]
 
-export interface Price { min: string; lms: string; mms: string }
+/** 문자 매체는 LMS·MMS 단가, 앱푸시는 발송 건수(count)만 표시 */
+export interface Price { min: string; lms?: string; mms?: string; count?: string }
 
 export const SKT_CARD = {
   title: 'SK텔레콤 · 통신 단말기 특성을 살린 정밀 타겟팅',
@@ -80,7 +81,7 @@ export const MEDIA: MediaCard[] = [
   {
     key: 'push', title: '앱을 쓰는 순간에 뜨는 고객', members: 'MAU 2,900만+',
     points: ['페이북·하나Pay·캐시워크 등 생활 앱 푸시', '앱 설치·이용 행동 같은 실시간 신호', '관심사·라이프이벤트(이사⁠·⁠결혼⁠·⁠여행) 타겟'],
-    segments: ['#실시간앱행동', '#설치이력', '#라이프이벤트'], price: { min: '50만원~', lms: '협의', mms: '협의' },
+    segments: ['#실시간앱행동', '#설치이력', '#라이프이벤트'], price: { min: '50만원~', count: '협의' },
   },
 ]
 

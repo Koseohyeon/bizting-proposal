@@ -127,6 +127,8 @@
 .price3 > div{padding:10px 8px;text-align:center;display:grid;gap:2px}
 .price3 > div + div{border-left:1px solid var(--line)}
 .price3 small{font-size:11px;color:var(--muted)}
+.price3.two{grid-template-columns:repeat(2,1fr)}
+.price3 small{white-space:nowrap;letter-spacing:-.02em}
 .price3 b{font-size:14px;letter-spacing:-.01em;color:var(--ink);font-weight:600;white-space:nowrap}
 .price3 > div:first-child b{color:var(--blue2)}
 .mc.mc-skt .pricebox{margin-top:0;min-width:320px}

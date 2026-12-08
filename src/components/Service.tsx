@@ -50,14 +50,20 @@ export function About() {
   )
 }
 
-function PriceBox({ min, lms, mms }: Price) {
+function PriceBox({ min, lms, mms, count }: Price) {
   return (
     <div className="pricebox">
       <small className="vat">VAT 별도</small>
-      <div className="price3">
+      <div className={count ? 'price3 two' : 'price3'}>
         <div><small>최소 발송</small><b>{min}</b></div>
-        <div><small>LMS</small><b>{lms}</b></div>
-        <div><small>MMS</small><b>{mms}</b></div>
+        {count ? (
+          <div><small>발송 건수</small><b>{count}</b></div>
+        ) : (
+          <>
+            <div><small>LMS(텍스트)</small><b>{lms}</b></div>
+            <div><small>MMS(이미지)</small><b>{mms}</b></div>
+          </>
+        )}
       </div>
     </div>
   )
