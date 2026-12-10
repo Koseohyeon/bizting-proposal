@@ -86,3 +86,16 @@ export function SectionHead({ eyebrow, title, lead }: { eyebrow: string; title: 
 export function MediaLogo({ k }: { k: MediaKey }) {
   return k === 'push' ? <span className="pushlogo">APP PUSH</span> : <img src={BRANDS[k].logo} alt={BRANDS[k].name} />
 }
+
+/** 문자 화면 위쪽의 발신 표시 줄: [Web발신] (광고) + 확인된 발송번호 */
+export function MsgMeta() {
+  return (
+    <>
+      <span>[Web발신] (광고)</span>
+      <span className="verified">
+        <svg viewBox="0 0 16 16" aria-hidden><path d="M8 1.2l5.6 2v4.3c0 3.3-2.3 5.7-5.6 7.3C4.7 13.2 2.4 10.8 2.4 7.5V3.2z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M5.5 8l1.8 1.8L10.7 6.4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        확인된 발송번호
+      </span>
+    </>
+  )
+}

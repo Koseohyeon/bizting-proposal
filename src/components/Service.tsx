@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { BRANDS, MEDIA, SKT_CARD, SKT_TARGETS, STRENGTHS, TARGETING, type Price } from '../data'
 import { Counter, Lines, MediaLogo, Reveal, SectionHead, useInView } from './ui'
-import { TargetSim } from './Sim'
+import { TargetSim, TargetSimAll } from './Sim'
 
 export function Why() {
   return (
@@ -10,7 +10,7 @@ export function Why() {
         <SectionHead
           eyebrow="Why Bizting"
           title={<>고객 DB가 없어도,<br /><em>원하는 고객</em>을 찾아 보냅니다</>}
-          lead={'비즈팅은 매체사가 가진 데이터로 고객을 찾습니다.\n우리 고객 명단 없이도, 조건에 맞는 고객에게 바로 메시지를 보낼 수 있습니다.'}
+          lead={'비즈팅은 매체사가 가진 데이터로 고객을 찾습니다.'}
         />
         <div className="why-str">
           {STRENGTHS.map((x, i) => (
@@ -42,9 +42,10 @@ export function About() {
         <SectionHead
           eyebrow="01 · What is Bizting"
           title={<><em>조건만 고르면</em><br />매체 데이터가 고객을 찾습니다</>}
-          lead={'우리 업체와 맞는 조건을 고르면 맞는 고객에게만 매체의 공식 채널로 메시지가 갑니다.'}
+          lead={'매체를 고르면, 그 매체에서 쓸 수 있는 조건과 도착 화면을 볼 수 있습니다.'}
         />
         <Reveal delay={2}><TargetSim /></Reveal>
+        <TargetSimAll />
       </div>
     </section>
   )
@@ -53,7 +54,6 @@ export function About() {
 function PriceBox({ min, lms, mms, count }: Price) {
   return (
     <div className="pricebox">
-      <small className="vat">VAT 별도</small>
       <div className={count ? 'price3 two' : 'price3'}>
         <div><small>최소 발송</small><b>{min}</b></div>
         {count ? (
@@ -74,18 +74,17 @@ export function Media() {
     <section className="sec tint" id="media">
       <div className="wrap">
         <SectionHead
-          eyebrow="03 · Media & Price"
-          title={<>목적에 맞는 <em>매체</em>와 <em>단가</em>를 한눈에</>}
-          lead={'지금 근처에 있는 고객, 실제로 결제한 고객, 관심사가 맞는 고객, 앱을 쓰는 순간의 고객까지.\n매체마다 찾을 수 있는 고객이 다릅니다.'}
+          eyebrow="02 · Media & Price"
+          title={<><em>매체</em>별 <em>단가</em>를 한눈에</>}
+          lead={'매체마다 최소 발송 건수와 단가가 다릅니다.'}
         />
 
         <div className="media">
-          <Reveal as="a" href="#skt" className="mc mc-skt">
+          <Reveal className="mc mc-skt">
             <div className="skt-logo"><MediaLogo k="skt" /></div>
             <div>
               <span className="tag solid">추천 · {BRANDS.skt.type}</span>
-              <h4>{SKT_CARD.title}</h4>
-              <p>{SKT_CARD.desc}</p>
+              <div className="num">수신 동의 <b>{BRANDS.skt.members}</b></div>
             </div>
             <PriceBox {...SKT_CARD.price} />
           </Reveal>
@@ -95,10 +94,7 @@ export function Media() {
             return (
               <Reveal key={m.key} delay={i} className={`mc ${m.key}`}>
                 <div className="top"><MediaLogo k={m.key} /><span className="type">{brand?.type ?? '앱 광고'}</span></div>
-                <h4>{m.title}</h4>
                 <div className="num">{brand ? <>수신 동의 <b>{brand.members}</b></> : <b>{m.members}</b>}</div>
-                <ul>{m.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <div className="seg">{m.segments.map((x) => <span key={x}>{x}</span>)}</div>
                 <PriceBox {...m.price} />
               </Reveal>
             )
@@ -165,7 +161,7 @@ export function Skt() {
           <div>
             <Reveal className="badge"><MediaLogo k="skt" /><span className="rec">비즈팅 추천</span></Reveal>
             <Reveal as="h2" delay={1} className="h2">단말기 특성의 압도적인 타겟팅,<br /><em>SKT 타겟팅</em></Reveal>
-            <Reveal as="p" delay={2} className="lead"><Lines text={'단말기 데이터 특성을 살려 실시간 위치, 웹·앱 접속 이력, 통화 이력,\n오프라인 방문 이력, 관심사 등 세밀한 타겟팅이 가능합니다.'} /></Reveal>
+            <Reveal as="p" delay={2} className="lead"><Lines text={'단말기 데이터를 바탕으로, 고객이 어디에 있고\n무엇을 했는지까지 세밀하게 찾아 보냅니다.'} /></Reveal>
           </div>
           <div className="big1700" ref={ref}><Counter to={1700} run={inView} />만+<small>SKT 마케팅 수신 동의 고객</small></div>
         </div>
@@ -195,10 +191,6 @@ export function Skt() {
             <div className="ex">예) 여성 · 25~44세</div>
           </Reveal>
         </div>
-        <Reveal as="a" href="#report" className="skt-next">
-          <span className="ic" aria-hidden>↓</span>
-          <span><b>발송 후에는 실시간 리포트까지</b>읽음·반응부터 연령·성비, 지역 통계까지 바로 확인할 수 있습니다.</span>
-        </Reveal>
       </div>
     </section>
   )

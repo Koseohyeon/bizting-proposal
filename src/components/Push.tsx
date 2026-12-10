@@ -12,9 +12,9 @@ export function AppPush() {
     <section className="sec push-sec" id="push">
       <div className="wrap">
         <SectionHead
-          eyebrow="05 · App Push"
+          eyebrow="03 · App Push"
           title={<>카드·페이 앱 유저 2,900만 중,<br /><em>반응할 사람에게 반응할 순간에</em></>}
-          lead={'카드·결제·리워드 앱의 푸시 알림으로 광고를 보냅니다.\n돈을 쓰고 확인하러 들어오는 앱이라,\n고객이 휴대폰을 보고 있는 순간 화면 맨 위에 뜹니다.'}
+          lead={'카드·결제·리워드 앱의 푸시 알림으로 광고를 보냅니다.\n고객이 휴대폰을 보고 있는 순간 화면 맨 위에 뜹니다.'}
         />
 
         {/* 매체 네트워크 */}

@@ -80,9 +80,9 @@ export function Cases() {
     <section className="sec tint" id="cases">
       <div className="wrap">
         <SectionHead
-          eyebrow="06 · References"
+          eyebrow="05 · References"
           title={<>업종을 가리지 않고<br /><em>결과로 증명</em>했습니다</>}
-          lead={'다양한 업종의 광고주가 비즈팅으로 고객을 찾고 있습니다.\n아래는 업종별 대표 사례 일부입니다.'}
+          lead={'다양한 업종의 광고주가 비즈팅으로 고객을 찾고 있습니다.'}
         />
 
         <Reveal className="filters">

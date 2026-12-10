@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { BRANDS, BRAND_KEYS, CONTACT, LOGO, NAV } from '../data'
-import { downloadPdf, Lines, Reveal } from './ui'
+import { BRANDS, BRAND_KEYS, CONTACT, LOGO, NAV, type MediaKey } from '../data'
+import { downloadPdf, Lines, MsgMeta, Reveal } from './ui'
 
 const FORM_LINK = { href: CONTACT.form, target: '_blank', rel: 'noopener noreferrer' } as const
 
 export function Nav() {
   const [solid, setSolid] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [progress, setProgress] = useState(0)
   const [atContact, setAtContact] = useState(false)
@@ -19,6 +20,7 @@ export function Nav() {
       const h = document.documentElement.scrollHeight - vh
       setProgress(h > 0 ? (y / h) * 100 : 0)
       setSolid(y > vh * 0.7)
+      setScrolled(y > 24)
       let cur = ''
       for (const n of NAV) {
         const el = document.getElementById(n.id)
@@ -37,7 +39,7 @@ export function Nav() {
   return (
     <>
       <div className="progress" style={{ width: `${progress}%` }} />
-      <nav className={`nav${solid ? ' solid' : ''}`}>
+      <nav className={`nav${scrolled ? ' solid' : ''}`}>
         <div className="wrap">
           <a href="#top" className="logo"><img src={LOGO.bizting} alt="비즈팅" /></a>
           <ul>
@@ -96,7 +98,7 @@ export function Hero() {
           <div className="float phone" data-depth="10">
             <div className="scr">
               <div className="bar"><i>T</i><div>SK텔레콤 제휴혜택알림</div></div>
-              <div className="meta">[Web발신]</div>
+              <div className="meta"><MsgMeta /></div>
               <div className="msg">
                 <div className="ban"><small>OO BRAND</small><b>이번 주말만<br />최대 30% 할인</b></div>
                 <div className="tx">
@@ -121,25 +123,31 @@ export function Hero() {
   )
 }
 
+const STRIP_KEYS: MediaKey[] = [...BRAND_KEYS, 'push']
+
+/** 카드를 누르면 01번 섹션으로 이동하면서 그 매체가 선택된다 */
+function goToMedia(k: MediaKey) {
+  window.dispatchEvent(new CustomEvent('select-media', { detail: k }))
+  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 export function PartnerStrip() {
   return (
     <div className="strip">
       <div className="wrap">
         <Reveal className="box">
-          {BRAND_KEYS.map((k) => {
-            const b = BRANDS[k]
+          {STRIP_KEYS.map((k) => {
+            const isPush = k === 'push'
+            const b = isPush ? null : BRANDS[k]
             return (
-              <div key={k} className={`it${k === 'skt' ? ' main' : ''}`}>
+              <button key={k} type="button" className={`it${k === 'skt' ? ' main' : ''}`} onClick={() => goToMedia(k)}>
                 {k === 'skt' && <span className="badge">추천</span>}
-                <div className="lg"><img src={b.logo} alt={b.name} /></div>
-                <b>{b.members}</b><small>{b.type} · 수신 동의 고객</small>
-              </div>
+                <div className="lg">{isPush ? <span className="pushlg">APP<span>PUSH</span></span> : <img src={b!.logo} alt={b!.name} />}</div>
+                <b>{isPush ? '6개+ 앱' : b!.members}</b>
+                <small>{isPush ? '카드·결제·리워드 앱' : `${b!.type} · 수신 동의 고객`}</small>
+              </button>
             )
           })}
-          <div className="it">
-            <div className="lg"><span className="pushlg">APP<span>PUSH</span></span></div>
-            <b>6개+ 앱</b><small>카드·결제·리워드 앱</small>
-          </div>
         </Reveal>
       </div>
     </div>

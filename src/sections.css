@@ -10,7 +10,7 @@
 .chbar .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;overflow:hidden;border:1px solid #e6e8ef;font-size:13px}
 .chbar .av img{width:26px;height:auto}
 .chbar .nm{min-width:0;font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chmeta{padding:8px 12px;font-size:10px;color:#666}
+.chmeta{padding:8px 12px;font-size:10px;color:#666;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .chmsg{margin:0 8px;background:#fff;border-radius:14px;overflow:hidden}
 .chban{height:86px}
 .ch-skt .chban{background:linear-gradient(160deg,#e6edff,#c3d3ff)}
@@ -28,31 +28,31 @@
 
 /* ───────── 앱푸시 ───────── */
 .push-sec{background:var(--bg);border-radius:72px}
-.pnet{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;margin-top:50px}
-.pnet-total{background:var(--blue);border-radius:30px;padding:34px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.pnet{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;margin-top:30px}
+.pnet-total{background:var(--blue);border-radius:30px;padding:28px 32px;color:#fff;display:flex;flex-direction:column;justify-content:center}
 .pnet-total small{font-size:13.5px;font-weight:500;opacity:.85}
 .pnet-total b{font-size:clamp(48px,5.4vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
 .pnet-total p{font-size:14.5px;opacity:.9;margin-top:10px}
-.pnet-bars{background:#fff;border-radius:30px;padding:26px 30px;border:1.5px solid var(--line)}
+.pnet-bars{background:#fff;border-radius:30px;padding:20px 28px;border:1.5px solid var(--line)}
 .pb{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:12px;margin-bottom:10px;font-size:14px}
 .pb span{font-weight:500;color:var(--ink)}
 .pb .pt{height:10px;background:var(--tint);border-radius:99px;overflow:hidden}
 .pb .pt i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width 1.2s ease}
 .pb b{text-align:right;color:var(--ink);font-weight:600}
 .pnet-bars .note{margin-top:8px}
-.pmode{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-.pm{border-radius:30px;padding:30px;background:#fff;border:1.5px solid var(--line)}
+.pmode{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pm{border-radius:30px;padding:24px 28px;background:#fff;border:1.5px solid var(--line)}
 .pm h4{font-size:20px;color:var(--ink);font-weight:700;margin:12px 0 6px}
 .pm p{font-size:14.5px;color:var(--body)}
 .pm .fit{margin-top:14px;font-size:13px;font-weight:500;padding:7px 14px;border-radius:99px;display:inline-block;background:var(--tint);color:var(--blue2)}
-.pmom{margin-top:18px;background:#fff;border-radius:30px;padding:30px;border:1.5px solid var(--line)}
+.pmom{margin-top:16px;background:#fff;border-radius:30px;padding:24px 28px;border:1.5px solid var(--line)}
 .pmom-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .pmom-head h4{font-size:20px;color:var(--ink);font-weight:700}
 .pmom-head h4 em{font-style:normal;color:var(--blue)}
 .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .lg-a{background:var(--blue)}.lg-b{background:#d9e1ee}
-.pmom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.pmom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px}
 .mo small{font-size:13.5px;font-weight:500;color:var(--body)}
 .mo b{display:block;font-size:34px;font-weight:500;color:var(--blue);letter-spacing:-.02em;margin:2px 0 8px}
 .mbars{display:grid;gap:6px}
@@ -62,8 +62,8 @@
 .mb.b i{background:#d9e1ee}
 .mb em{position:absolute;right:0;top:-4px;font-style:normal;font-size:11.5px;color:var(--muted)}
 .mo p{font-size:12.5px;color:var(--muted);margin-top:10px}
-.pcase{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.pc{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:26px}
+.pcase{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pc{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:22px 26px}
 .pc b{display:block;font-size:36px;font-weight:500;color:var(--blue);margin:12px 0 6px;letter-spacing:-.02em}
 .pc p{font-size:14px;color:var(--body)}
 /* ───────── 실시간 리포트 ───────── */
@@ -136,7 +136,7 @@
 
 /* ───────── 타겟팅 시뮬레이션 ───────── */
 .sim{margin-top:48px;background:#fff;border:1.5px solid var(--line);border-radius:36px;padding:22px;box-shadow:var(--shadow)}
-.sim-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 56px 250px;gap:22px;align-items:center;padding:28px 14px 10px}
+.sim-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;align-items:center;max-width:980px;margin:0 auto;padding:28px 14px 10px}
 .sim-brand{display:grid;gap:2px;margin-bottom:18px}
 .sim-brand small{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
 .sim-brand b{font-size:20px;font-weight:700;color:var(--ink)}
@@ -226,7 +226,8 @@
   .media{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mc.mc-skt{grid-column:span 2;grid-template-columns:auto 1fr}
   .mc.mc-skt .pricebox{grid-column:1 / -1}
-  .sim-body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .sim-body{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}
+  .sim-cond{width:100%}
   .sim-wire{display:none}
   .sim-phone-wrap{grid-column:1 / -1}
 }
@@ -312,3 +313,25 @@
 .more-cases span{font-size:14px;color:var(--body)}
 @media print{.more-cases .btn{display:none}}
 @media screen and (max-width:560px){.more-cases .btn{width:100%;justify-content:center}}
+
+/* 좁은 화면: 폰 폭이 줄어도 발신 표시 줄이 잘리지 않게 */
+@media screen and (max-width:980px){.chmeta,.phone .meta{font-size:9px;gap:4px;padding-left:8px;padding-right:8px}}
+
+/* 01 시뮬레이터: 매체 특성 + 예시 조건 */
+.sim-cond{display:grid;gap:16px}
+.si-trait{background:var(--tint);border:1.5px solid var(--line);border-radius:24px;padding:24px 28px}
+.si-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.si-head small{display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.si-head h4{font-size:20px;color:var(--ink);font-weight:700;letter-spacing:-.02em}
+.si-head span{flex:none;font-size:12.5px;font-weight:600;color:var(--blue2);background:#fff;border:1px solid var(--line);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.si-trait ul{list-style:none;counter-reset:si;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.sim-cond .si-trait li{counter-increment:si;display:flex;align-items:baseline;gap:10px;padding:0;border:0;border-radius:0;background:none;opacity:1;transition:none;font-size:14.5px;font-weight:500;color:var(--ink)}
+.si-trait li::before{content:counter(si,decimal-leading-zero);flex:none;font-size:12px;font-weight:700;color:var(--blue);background:none;padding:0}
+.si-seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.si-seg span{font-size:12px;font-weight:500;color:var(--blue2);background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.si-ex .sim-brand{margin-bottom:10px}
+.si-ex .sim-brand b{font-size:15px}
+.si-ex ol{grid-template-columns:1fr 1fr;gap:8px}
+.si-ex li{padding:9px 12px}
+.si-ex li.send{grid-column:1 / -1}
+@media screen and (max-width:560px){.si-trait ul,.si-ex ol{grid-template-columns:minmax(0,1fr)}}

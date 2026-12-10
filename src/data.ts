@@ -23,11 +23,10 @@ export const BRAND_KEYS = Object.keys(BRANDS) as BrandKey[]
 export const NAV = [
   { id: 'top', label: '서비스 소개' },
   { id: 'why', label: '강점' },
-  { id: 'channels', label: '매체' },
-  { id: 'media', label: '단가' },
+  { id: 'media', label: '매체·단가' },
   { id: 'report', label: '리포트' },
   { id: 'cases', label: '레퍼런스' },
-  { id: 'api', label: 'API 연동' },
+  { id: 'api', label: '이용 방법' },
 ] as const
 
 // ───────── 왜 비즈팅인가: 강점 · 가능한 타겟팅 ─────────
@@ -39,17 +38,17 @@ export const TARGETING: { group: string; items: string[]; media: string[] }[] = 
 ]
 
 export const STRENGTHS = [
-  { t: '고객 DB 없이 시작', d: '우리 고객 명단이 없어도 됩니다. 매체사 데이터로 새 고객을 찾아, 광고 수신에 동의한 고객에게만 보냅니다.' },
+  { t: '고객 DB 없이 시작', d: '우리 고객 명단이 없어도 됩니다. 광고 수신에 동의한 고객에게만 보냅니다.' },
   { t: '조건을 섞어 정밀하게', d: '위치 · 행동 · 결제 · 관심사에 성별 · 연령을 더해, 우리 상품에 맞는 고객만 고릅니다.' },
-  { t: '5개 매체 공식 채널 발송', d: '통신사 · 카드사 · 포인트사 · 앱의 공식 채널로 발송되어, 신뢰성이 높습니다.' },
+  { t: '5개 매체 공식 채널 발송', d: '통신사 · 카드사 · 포인트사 · 앱의 공식 채널로 발송되어 신뢰성이 높습니다.' },
 ]
 
 /** 문자 매체는 LMS·MMS 단가, 앱푸시는 발송 건수(count)만 표시 */
 export interface Price { min: string; lms?: string; mms?: string; count?: string }
 
 export const SKT_CARD = {
-  title: 'SK텔레콤 · 통신 단말기 특성을 살린 정밀 타겟팅',
-  desc: '실시간 체류 위치 · 웹/앱 접속 이력 · 오프라인 방문 · 통화 이력 · 관심사 · 거주지/직장 추정 주소',
+  title: '단말기 데이터로 찾는 고객',
+  desc: '6가지 조건을 조합해 정밀하게 찾습니다. 조건별 설명은 아래 SKT 타겟팅에서 확인하세요.',
   price: { min: '1,000건', lms: '120원', mms: '140원' } as Price,
 }
 
@@ -220,7 +219,7 @@ export const CASES: CaseItem[] = [
 export const REPORT_ACCESS = [
   { t: '알림톡으로 링크 수신', d: '발송일마다 리포트 링크와 6자리 인증번호' },
   { t: '발송일부터 10일간 열람', d: 'PC·모바일 어디서나 확인' },
-  { t: '실시간 통계 제공', d: '실시간으로 발송 통계 확인 가능' },
+  { t: '당일 발송분도 바로', d: '발송 직후부터 통계가 쌓입니다' },
 ]
 
 export type ReportViz = 'meter' | 'bars' | 'rank' | 'donut' | 'chips'

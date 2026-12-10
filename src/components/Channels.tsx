@@ -1,7 +1,7 @@
-import { BRANDS, CHANNELS, LOGO, PUSH_SENDER, type Channel } from '../data'
-import { Reveal, SectionHead } from './ui'
+import { BRANDS, LOGO, PUSH_SENDER, type Channel } from '../data'
+import { MsgMeta } from './ui'
 
-function ChannelPhone({ c }: { c: Channel }) {
+export function ChannelPhone({ c }: { c: Channel }) {
   return (
     <div className={`chphone ch-${c.key}`}>
       <div className="chscr">
@@ -12,7 +12,7 @@ function ChannelPhone({ c }: { c: Channel }) {
           </span>
           <b className="nm">{c.sender}</b>
         </div>
-        <div className="chmeta">[Web발신]</div>
+        <div className="chmeta"><MsgMeta /></div>
         <div className="chmsg">
           <div className="chban" />
           <div className="chtx">
@@ -26,7 +26,7 @@ function ChannelPhone({ c }: { c: Channel }) {
   )
 }
 
-function PushPhone() {
+export function PushPhone() {
   return (
     <div className="chphone">
       <div className="chscr lock">
@@ -45,34 +45,5 @@ function PushPhone() {
         </div>
       </div>
     </div>
-  )
-}
-
-export function Channels() {
-  return (
-    <section className="sec" id="channels">
-      <div className="wrap">
-        <SectionHead
-          eyebrow="02 · Official Channel"
-          title={<><em>각 제휴사의 공식 채널</em>로 도착합니다</>}
-          lead={'제휴사의 공식 채널로 집행되어 보다 신뢰성 있는 광고 집행이 가능합니다.'}
-        />
-
-        <div className="chgrid">
-          {CHANNELS.map((c, i) => (
-            <Reveal key={c.key} delay={i + 1} className="chcol">
-              <span className="chmedia">{BRANDS[c.key].name}</span>
-              <ChannelPhone c={c} />
-            </Reveal>
-          ))}
-          <Reveal delay={3} className="chcol">
-            <span className="chmedia">앱푸시 · {PUSH_SENDER} 등 제휴 앱</span>
-            <PushPhone />
-          </Reveal>
-        </div>
-
-        <p className="note">메시지 화면은 이해를 돕기 위한 예시입니다. 실제 발신 표시와 형식은 매체 정책에 따라 다를 수 있습니다.</p>
-      </div>
-    </section>
   )
 }

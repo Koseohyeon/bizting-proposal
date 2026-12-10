@@ -18,13 +18,14 @@ export function Api() {
   return (
     <section className="sec" id="api">
       <div className="wrap">
-        <SectionHead eyebrow="07 · How to Use" title={<><em>API 연동</em>으로 비즈니스 확장</>} />
+        <SectionHead eyebrow="06 · How to Use" title={<>우리에게 맞는 <em>이용 방법</em>을 고르세요</>} />
         <div className="api">
           <Reveal className="mode"><h4>직접 발송</h4><p>비즈팅 사이트에서 타겟·문구를 정하고 포인트를 충전해 바로 보냅니다.</p><div className="who">추천 · 소상공인, 매장, 마케터</div></Reveal>
-          <Reveal delay={1} className="mode"><h4>대행 발송</h4><p>타겟 설계부터 문구, 검수, 발송, 결과 리포트까지 비즈팅이 맡습니다. 분양 광고와 다른 매체는 대행으로 진행합니다.</p><div className="who">추천 · 분양, 대형 캠페인, 첫 집행</div></Reveal>
+          <Reveal delay={1} className="mode"><h4>대행 발송</h4><p>타겟 설계부터 문구, 검수, 발송, 결과 리포트까지 비즈팅이 맡습니다.</p><div className="who">추천 · 분양, 대형 캠페인, 첫 집행</div></Reveal>
           <Reveal delay={2} className="mode hl"><span className="lb">파트너용</span><h4>API 연동</h4><p>파트너 플랫폼에 비즈팅 API를 연동하여 점주·고객사에게 서비스로 제공합니다.</p><div className="who">추천 · POS·예약 SaaS, 프랜차이즈 플랫폼, 소상공인 서비스 등 롱테일 플랫폼</div></Reveal>
         </div>
 
+        <h3 className="api-sub"><em>API 연동</em>은 이렇게 동작합니다</h3>
         <Reveal className="arch">
           {arch.map((a, i) => (
             <Fragment key={a.title}>
@@ -47,22 +48,37 @@ export function Addon() {
   return (
     <section className="sec tint" id="addon">
       <div className="wrap">
-        <SectionHead eyebrow="08 · Add-on" title={<>반응을 더 키우는 <em>부가 상품</em></>} />
+        <SectionHead eyebrow="07 · Add-on" title={<>반응을 더 키우는 <em>부가 상품</em></>} />
         <div className="addon">
           <Reveal className="ao np">
-            <span className="pill">부가 상품 01</span>
-            <h4>N-pass</h4>
-            <p>네이버 간편 로그인으로 캠페인의 실 전환율을 확인합니다.</p>
-            <ul><li>광고 메시지 내 URL 클릭</li><li>네이버 간편 로그인</li><li>실 전환 고객 정보 확보</li></ul>
-            <p className="res">진행한 캠페인으로 전환된 고객 데이터를 확보할 수 있습니다.</p>
-            <div className="deco">N</div>
+            <div className="ao-t">
+              <span className="pill">부가 상품 01</span>
+              <h4>N-pass</h4>
+              <p>네이버 간편 로그인으로 캠페인의 실 전환율을 확인합니다.</p>
+              <p className="res">진행한 캠페인으로 전환된 고객 데이터를 확보할 수 있습니다.</p>
+            </div>
+            <ol className="ao-flow" aria-hidden>
+              <li><i>1</i>광고 메시지 내 URL 클릭</li>
+              <li><i>2</i>네이버 간편 로그인</li>
+              <li><i>3</i>실 전환 고객 정보 확보</li>
+            </ol>
           </Reveal>
           <Reveal delay={1} className="ao wb">
-            <span className="pill">부가 상품 02</span>
-            <h4>웹페이지 제작</h4>
-            <p>메시지를 누르면 열리는 이벤트·랜딩 페이지를 함께 만들어 드립니다. 홈페이지가 없어도 바로 시작할 수 있습니다.</p>
-            <ul><li>이벤트·프로모션 랜딩</li><li>개별 바코드 혹은 쿠폰번호 삽입</li></ul>
-            <div className="browser" aria-hidden><div className="b"><i /><i /><i /></div><div className="c"><div className="hb" /><div /><div style={{ width: '70%' }} /><div className="bt" /></div></div>
+            <div className="ao-t">
+              <span className="pill">부가 상품 02</span>
+              <h4>웹페이지 제작</h4>
+              <p>메시지를 누르면 열리는 이벤트·랜딩 페이지를 함께 만들어 드립니다. 홈페이지가 없어도 바로 시작할 수 있습니다.</p>
+              <ul><li>이벤트·프로모션 랜딩</li><li>개별 바코드 혹은 쿠폰번호 삽입</li></ul>
+            </div>
+            <div className="lp" aria-hidden>
+              <div className="lp-bar"><i /><i /><i /></div>
+              <div className="lp-body">
+                <small>EVENT</small>
+                <b>이번 주말 한정<br />방문 혜택</b>
+                <div className="lp-cp"><span>쿠폰번호</span><em>0000-0000-0000</em></div>
+                <div className="lp-bt">쿠폰 받기</div>
+              </div>
+            </div>
           </Reveal>
         </div>
       </div>

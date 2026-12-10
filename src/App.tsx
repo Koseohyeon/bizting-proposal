@@ -1,6 +1,5 @@
 import { Hero, Nav, PartnerStrip } from './components/Top'
 import { About, Media, Skt, Why } from './components/Service'
-import { Channels } from './components/Channels'
 import { AppPush } from './components/Push'
 import { Cases } from './components/Proof'
 import { Report } from './components/Report'
@@ -15,11 +14,10 @@ export default function App() {
         <PartnerStrip />
         <Why />
         <About />
-        <Channels />
         <Media />
         <Skt />
-        <Report />
         <AppPush />
+        <Report />
         <Cases />
         <Api />
         <Addon />
