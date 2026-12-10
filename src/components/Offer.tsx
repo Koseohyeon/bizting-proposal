@@ -18,7 +18,7 @@ export function Api() {
   return (
     <section className="sec" id="api">
       <div className="wrap">
-        <SectionHead eyebrow="06 · How to Use" title={<>우리에게 맞는 <em>이용 방법</em>을 고르세요</>} />
+        <SectionHead eyebrow="06 · How to Use" title={<>우리에게 맞는 <em>이용 방법</em>을 선택하세요</>} />
         <div className="api">
           <Reveal className="mode"><h4>직접 발송</h4><p>비즈팅 사이트에서 타겟·문구를 정하고 포인트를 충전해 바로 보냅니다.</p><div className="who">추천 · 소상공인, 매장, 마케터</div></Reveal>
           <Reveal delay={1} className="mode"><h4>대행 발송</h4><p>타겟 설계부터 문구, 검수, 발송, 결과 리포트까지 비즈팅이 맡습니다.</p><div className="who">추천 · 분양, 대형 캠페인, 첫 집행</div></Reveal>
