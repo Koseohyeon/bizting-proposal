@@ -237,7 +237,7 @@ export const CONTACT = {
   email: EMAIL,
   web: 'www.bizting.co.kr',
   form: 'https://docs.google.com/forms/d/e/1FAIpQLSdcAdaBzAywgQiqdqFieCBmV6T0PNBXVblNU-dAwTsOOGLeoQ/viewform',
-  meetingMail: `mailto:${EMAIL}?subject=${encodeURIComponent('[비즈팅] 미팅 요청')}&body=${encodeURIComponent(['회사명:', '담당자:', '연락처:', '희망 일시:', '문의 내용:'].join('\n'))}`,
+  meetingMail: `mailto:${EMAIL}`,
 }
 
 // ───────── 매체별 공식 발신 채널 ─────────
