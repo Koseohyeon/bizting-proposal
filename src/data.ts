@@ -44,7 +44,7 @@ export const STRENGTHS = [
 ]
 
 /** 문자 매체는 LMS·MMS 단가, 앱푸시는 발송 건수(count)만 표시 */
-export interface Price { min: string; lms?: string; mms?: string; count?: string }
+export interface Price { min: string; lms?: string; mms?: string; count?: string; countLabel?: string }
 
 export const SKT_CARD = {
   title: '단말기 데이터로 찾는 고객',
@@ -80,7 +80,7 @@ export const MEDIA: MediaCard[] = [
   {
     key: 'push', title: '앱을 쓰는 순간에 뜨는 고객', members: 'MAU 2,900만+',
     points: ['페이북·하나Pay·캐시워크 등 생활 앱 푸시', '앱 설치·이용 행동 같은 실시간 신호', '관심사·라이프이벤트(이사⁠·⁠결혼⁠·⁠여행) 타겟'],
-    segments: ['#실시간앱행동', '#설치이력', '#라이프이벤트'], price: { min: '50만원~', count: '협의' },
+    segments: ['#실시간앱행동', '#설치이력', '#라이프이벤트'], price: { min: '1만건', count: '140원', countLabel: '서비스 단가' },
   },
 ]
 
@@ -217,9 +217,9 @@ export const CASES: CaseItem[] = [
 // ───────── 실시간 리포트 ─────────
 // 실시간 리포트 받는 방법과 제공 항목
 export const REPORT_ACCESS = [
-  { t: '알림톡으로 링크 수신', d: '발송일마다 리포트 링크와 6자리 인증번호' },
+  { t: '알림톡으로 리포트 수신', d: '발송일마다 리포트 링크와 6자리 인증번호' },
   { t: '발송일부터 10일간 열람', d: 'PC·모바일 어디서나 확인' },
-  { t: '당일 발송분도 바로', d: '발송 직후부터 통계가 쌓입니다' },
+  { t: '당일 발송 캠페인 실시간 확인', d: '발송 직후부터 통계가 쌓입니다' },
 ]
 
 export type ReportViz = 'meter' | 'bars' | 'rank' | 'donut' | 'chips'

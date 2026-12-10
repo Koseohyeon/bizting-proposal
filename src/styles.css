@@ -344,8 +344,6 @@ footer{background:var(--blue);color:#eaf0ff;font-size:12px;text-align:center;pad
   html{zoom:.7016;width:1600px;-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:auto}
   .nav,.progress,.fcta,.pf .hint,.filters{display:none!important}
   .strip .it{box-shadow:none}
-  /* 부가 상품(08 · Add-on)은 PDF에서 뺀다 (화면에는 그대로) */
-  #addon{display:none!important}
   /* vw 단위는 zoom을 따르지 않으므로 1280px 화면 기준 값으로 고정한다 */
   .wrap{width:1440px}
   .h2{font-size:44px}
@@ -494,3 +492,26 @@ p,li,.note,.tile .ex{text-wrap:pretty}
   .sa-ex p{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.35}
   .sa-ex i{display:block;font-style:normal;font-size:10px;font-weight:500;color:var(--muted)}
 }
+
+/* 부가 상품 03: 캠페인 정기 집행 (한 줄 전체 폭) */
+.ao.rg{grid-column:1/-1;min-height:0;grid-template-columns:minmax(0,1fr) 340px;background:linear-gradient(120deg,#fff 55%,var(--tint))}
+.ao.rg p{max-width:560px}
+.ao.rg .pill{background:var(--sky);color:var(--blue2)}
+.ao.rg .ao-flow li{background:#fff;border-color:var(--line)}
+.ao.rg .ao-flow li:not(:last-child)::after{border-left-color:var(--blue3)}
+.ao.rg .ao-flow i{background:var(--blue)}
+@media screen and (max-width:980px){.ao.rg{grid-template-columns:minmax(0,1fr)}}
+
+@media screen and (min-width:981px){.skt .head .lead{white-space:nowrap}}
+
+/* 부가 상품 3개 카드를 한 줄에 나란히 (글 위, 그림 아래) */
+.addon{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ao,.ao.rg{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:26px;padding:32px 28px;min-height:0}
+.ao.rg{grid-column:auto;background:#fff}
+.ao p,.ao.rg p{max-width:none}
+.ao h4{font-size:24px}
+.ao .lp{width:100%;max-width:300px;justify-self:center}
+@media screen and (max-width:980px){.addon{grid-template-columns:minmax(0,1fr)}}
+
+.ao p{word-break:keep-all}
+.ao .ao-t p{font-size:14.5px}

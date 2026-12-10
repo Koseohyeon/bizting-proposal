@@ -51,13 +51,13 @@ export function About() {
   )
 }
 
-function PriceBox({ min, lms, mms, count }: Price) {
+function PriceBox({ min, lms, mms, count, countLabel }: Price) {
   return (
     <div className="pricebox">
       <div className={count ? 'price3 two' : 'price3'}>
         <div><small>최소 발송</small><b>{min}</b></div>
         {count ? (
-          <div><small>발송 건수</small><b>{count}</b></div>
+          <div><small>{countLabel ?? '발송 건수'}</small><b>{count}</b></div>
         ) : (
           <>
             <div><small>LMS(텍스트)</small><b>{lms}</b></div>
@@ -103,7 +103,7 @@ export function Media() {
             )
           })}
         </div>
-        <p className="note"><span className="vat-strong">단가는 모두 VAT 별도입니다.</span> <strong>분양 광고는 SKT 최소 2만 건 이상, 대행 발송으로만 진행합니다.</strong> 앱푸시는 최소 집행 금액 50만 원부터입니다.</p>
+        <p className="note"><span className="vat-strong">단가는 모두 VAT 별도입니다.</span> <strong>분양 광고는 SKT 최소 2만 건 이상, 대행 발송으로만 진행합니다.</strong> 앱푸시는 서비스 단가 140원, 최소 1만 건부터 집행합니다.</p>
       </div>
     </section>
   )
@@ -164,7 +164,7 @@ export function Skt() {
           <div>
             <Reveal className="badge"><MediaLogo k="skt" /><span className="rec">비즈팅 추천</span></Reveal>
             <Reveal as="h2" delay={1} className="h2">단말기 특성의 압도적인 타겟팅,<br /><em>SKT 타겟팅</em></Reveal>
-            <Reveal as="p" delay={2} className="lead"><Lines text={'단말기 데이터를 바탕으로, 고객이 어디에 있고\n무엇을 했는지까지 세밀하게 찾아 보냅니다.'} /></Reveal>
+            <Reveal as="p" delay={2} className="lead"><Lines text={'단말기 데이터를 바탕으로, 고객이 어디에 있고 무엇을 했는지까지 세밀하게 찾아 보냅니다.'} /></Reveal>
           </div>
           <div className="big1700" ref={ref}><Counter to={1700} run={inView} />만+<small>SKT 마케팅 수신 동의 고객</small></div>
         </div>
