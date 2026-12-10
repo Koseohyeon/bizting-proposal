@@ -352,3 +352,27 @@
 .mc.mc-skt .price3{border:0;background:var(--tint);border-radius:16px}
 .mc.mc-skt .price3 > div + div{border-left-color:#fff}
 @media screen and (max-width:980px){.mc.mc-skt .skt-logo{border-right:0;padding:0}}
+
+/* 모바일: 매체 탭이 붙어 보이지 않도록 3열로 나눠 크게 */
+@media screen and (max-width:560px){
+  .sim-media{padding:14px 12px;gap:12px}
+  .sim-media .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sim-media .logos > button{height:46px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+  .sim-media .logos > button.on{box-shadow:0 0 0 1.5px var(--blue)}
+  .sim-media .logos img{height:15px;opacity:.7}
+  .sim-media .logos .pushlogo{font-size:10px;opacity:.8}
+  .sim-media .logos .main-tag{display:inline-block;font-size:9px;padding:1px 5px}
+}
+@media screen and (max-width:560px){
+  .sim-media .logos .main-tag{display:none}
+  .sim-media .logos > button{padding:0 6px}
+  .sim-media .logos img{max-width:100%;object-fit:contain}
+  .si-trait{padding:20px 18px}
+  .si-head{flex-direction:column;gap:10px}
+  .si-head h4{font-size:19px}
+}
+
+/* 매체 탭의 APP PUSH 글자를 다른 로고와 비슷한 크기로 */
+.sim-media .logos .pushlogo{font-size:17px;letter-spacing:.06em;padding:0}
+@media screen and (max-width:980px){.sim-media .logos .pushlogo{font-size:14px;letter-spacing:.04em}}
+@media screen and (max-width:560px){.sim-media .logos .pushlogo{font-size:13px;letter-spacing:.03em}}

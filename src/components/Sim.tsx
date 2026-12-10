@@ -88,7 +88,7 @@ export function TargetSim() {
         {/* 매체 특성 + 예시 조건 */}
         <div className="sim-cond">
           <div className="si-trait">
-            <div className="si-head"><div><small>이런 고객을 찾을 수 있습니다</small><h4>{t.title}</h4></div><span>{t.members}</span></div>
+            <div className="si-head"><div><small>이런 타겟팅 조건으로 고객을 찾을 수 있습니다</small><h4>{t.title}</h4></div><span>{t.members}</span></div>
             <ul>{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
             {t.segments.length > 0 && <div className="si-seg">{t.segments.map((x) => <span key={x}>{x}</span>)}</div>}
           </div>
