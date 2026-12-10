@@ -271,12 +271,6 @@ export const CHANNELS: Channel[] = [
 ]
 export const PUSH_SENDER = '페이북'
 
-export const CHANNEL_WHY = [
-  { title: '스팸으로 오해받지 않습니다', desc: '모르는 번호가 아니라 고객이 이미 아는 통신사·카드사·포인트사·앱 이름으로 도착합니다.' },
-  { title: '열어 보는 메시지가 됩니다', desc: '익숙한 이름이라 바로 열어 봅니다. 실제 SKT 발송 읽음률은 60~72%였습니다.' },
-  { title: '발신 준비가 필요 없습니다', desc: '발신번호 등록이나 채널 개설 없이, 매체의 공식 채널을 그대로 씁니다.' },
-]
-
 // ───────── 앱푸시 ─────────
 export const PUSH_MAU: [string, number][] = [
   ['페이북', 791], ['하나Pay', 473], ['IBK i-ONE Bank', 451], ['캐시워크', 450], ['디지로카', 437], ['OK캐쉬백', 250], ['마이비', 25], ['캐시모어', 12],

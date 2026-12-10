@@ -26,7 +26,7 @@ export function Report() {
           title={<>보내고 기다리지 마세요.<br /><em>실시간으로</em> 확인하세요</>}
         />
         <div className="rp-intro">
-          <Reveal as="p" delay={2} className="lead"><Lines text={'당일 보낸 캠페인의 성과를 실시간으로 확인하고,\n연령·성비, 지역 기반 통계도 확인해 보세요!'} /></Reveal>
+          <Reveal as="p" delay={2} className="lead"><Lines text={'당일 보낸 캠페인의 성과부터 연령·성비, 지역별 통계까지 한눈에 살펴보세요!'} /></Reveal>
           <Reveal delay={2} className="excl">SKT 발송 전용 실시간 리포트</Reveal>
         </div>
 

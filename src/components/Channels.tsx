@@ -1,4 +1,4 @@
-import { BRANDS, CHANNELS, CHANNEL_WHY, LOGO, PUSH_SENDER, type Channel } from '../data'
+import { BRANDS, CHANNELS, LOGO, PUSH_SENDER, type Channel } from '../data'
 import { Reveal, SectionHead } from './ui'
 
 function ChannelPhone({ c }: { c: Channel }) {
@@ -71,11 +71,6 @@ export function Channels() {
           </Reveal>
         </div>
 
-        <div className="chwhy">
-          {CHANNEL_WHY.map((w, i) => (
-            <Reveal key={w.title} delay={i}><b>{w.title}</b><p>{w.desc}</p></Reveal>
-          ))}
-        </div>
         <p className="note">메시지 화면은 이해를 돕기 위한 예시입니다. 실제 발신 표시와 형식은 매체 정책에 따라 다를 수 있습니다.</p>
       </div>
     </section>
