@@ -122,6 +122,7 @@ export function TargetSim() {
 export function TargetSimAll() {
   return (
     <div className="sim-all">
+      <p className="sa-head">이런 타겟팅 조건으로 고객을 찾을 수 있습니다</p>
       {MEDIA_LIST.map((x) => {
         const t = traitOf(x.key)
         const channel = CHANNELS.find((c) => c.key === x.key)
