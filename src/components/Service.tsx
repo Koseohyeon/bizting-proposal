@@ -120,14 +120,14 @@ function MapRadar() {
       <svg viewBox="0 0 280 230">
         <defs><clipPath id="mclip"><rect width="280" height="230" rx="22" /></clipPath></defs>
         <g clipPath="url(#mclip)">
-          <rect width="280" height="230" fill="#edf2fb" />
+          <rect width="280" height="230" fill="#eef3ff" />
           {BLOCKS.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} rx="7" fill="#f7f9fd" />)}
           <path d={ROADS} stroke="#fff" strokeWidth="12" />
           <path d={ROADS} stroke="#dfe7f5" strokeWidth="1" strokeDasharray="5 6" />
           <circle className="zone-pulse" cx="140" cy="115" r="74" />
-          <circle cx="140" cy="115" r="74" fill="rgba(79,116,196,.10)" />
+          <circle cx="140" cy="115" r="74" fill="rgba(93,135,255,.10)" />
           <circle className="zone" cx="140" cy="115" r="74" />
-          <path d="M140 115H214" stroke="#7f9ddb" strokeWidth="1.2" strokeDasharray="3 3" />
+          <path d="M140 115H214" stroke="#9bb4ff" strokeWidth="1.2" strokeDasharray="3 3" />
           <text x="180" y="109" className="dist">500m</text>
           {[1, 2, 3].map((w) => <circle key={w} className={`walk w${w}`} r="5" />)}
           {STAY.map(([x, y, d], i) => (
@@ -135,16 +135,16 @@ function MapRadar() {
               <circle className="tm" cx={x} cy={y} r="10" />
               <circle className="pp" cx={x} cy={y} r="5.5" />
               <g className="mail" style={{ transformOrigin: `${x}px ${y - 18}px` }}>
-                <rect x={x - 9} y={y - 25} width="18" height="13" rx="3" fill="#4f74c4" />
+                <rect x={x - 9} y={y - 25} width="18" height="13" rx="3" fill="#5d87ff" />
                 <path d={`M${x - 6} ${y - 22}l6 4 6-4`} stroke="#fff" strokeWidth="1.4" fill="none" />
               </g>
             </g>
           ))}
           <g className="pin">
-            <path d="M140 118c-7-9-11-14-11-20a11 11 0 1 1 22 0c0 6-4 11-11 20z" fill="#3c61b0" />
+            <path d="M140 118c-7-9-11-14-11-20a11 11 0 1 1 22 0c0 6-4 11-11 20z" fill="#3f68e8" />
             <circle cx="140" cy="98" r="4.2" fill="#fff" />
           </g>
-          <rect x="113" y="122" width="54" height="20" rx="10" fill="#fff" stroke="#d5e0f2" />
+          <rect x="113" y="122" width="54" height="20" rx="10" fill="#fff" stroke="#d9e2fb" />
           <text x="140" y="136" className="pinl">OO매장</text>
         </g>
       </svg>

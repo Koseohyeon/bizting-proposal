@@ -13,7 +13,7 @@
 .chmeta{padding:8px 12px;font-size:10px;color:#666}
 .chmsg{margin:0 8px;background:#fff;border-radius:14px;overflow:hidden}
 .chban{height:86px}
-.ch-skt .chban{background:linear-gradient(160deg,#e3eafa,#bccdee)}
+.ch-skt .chban{background:linear-gradient(160deg,#e6edff,#c3d3ff)}
 .ch-kb .chban{background:linear-gradient(160deg,#fbf2da,#f2dda4)}
 .ch-cj .chban{background:linear-gradient(160deg,#fde9de,#f6c9b1)}
 .ch-lp .chban{background:linear-gradient(160deg,#fbe3e5,#f1bcc2)}
@@ -171,7 +171,7 @@
 @keyframes wire{to{stroke-dashoffset:-9}}
 
 .sim-phone-wrap{display:grid;gap:12px;justify-items:center}
-.sim-phone{position:relative;width:230px;height:300px;border-radius:32px;border:1.5px solid var(--line);background:#f7f9fd;padding:12px;overflow:hidden;box-shadow:0 16px 40px rgba(60,97,176,.12)}
+.sim-phone{position:relative;width:230px;height:300px;border-radius:32px;border:1.5px solid var(--line);background:#f7f9fd;padding:12px;overflow:hidden;box-shadow:0 16px 40px rgba(63,104,232,.12)}
 .sim-phone .sp-top{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:4px 6px 10px;border-bottom:1px solid var(--line);color:var(--ink)}
 .sim-phone .sp-top span{color:var(--muted)}
 .sim-phone.lock{background:linear-gradient(160deg,#dfe8fa,#c9d7f3)}
@@ -196,11 +196,11 @@
 /* ───────── SKT 지도 레이더 ───────── */
 .mapr{width:100%;max-width:300px;margin:auto}
 .mapr svg{width:100%;height:auto;display:block;border-radius:22px;border:1.5px solid var(--line)}
-.mapr .zone{fill:none;stroke:#4f74c4;stroke-width:1.6;stroke-dasharray:6 5;animation:zone 14s linear infinite}
+.mapr .zone{fill:none;stroke:#5d87ff;stroke-width:1.6;stroke-dasharray:6 5;animation:zone 14s linear infinite}
 @keyframes zone{to{stroke-dashoffset:-220}}
-.mapr .zone-pulse{fill:none;stroke:#7f9ddb;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:zpulse 3.2s ease-out infinite}
+.mapr .zone-pulse{fill:none;stroke:#9bb4ff;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:zpulse 3.2s ease-out infinite}
 @keyframes zpulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.12);opacity:0}}
-.mapr .dist{font-size:10px;fill:#3c61b0;font-weight:600}
+.mapr .dist{font-size:10px;fill:#3f68e8;font-weight:600}
 .mapr .pinl{font-size:10.5px;fill:#22355b;font-weight:600;text-anchor:middle}
 .mapr .pin{animation:pinb 2.4s ease-in-out infinite}
 @keyframes pinb{50%{transform:translateY(-3px)}}
@@ -211,16 +211,16 @@
 @keyframes w1{from{transform:translate(-10px,78px)}to{transform:translate(290px,78px)}}
 @keyframes w2{from{transform:translate(202px,240px)}to{transform:translate(202px,-10px)}}
 @keyframes w3{from{transform:translate(90px,-10px)}to{transform:translate(90px,240px)}}
-.mapr .tm{fill:none;stroke:#4f74c4;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:63;stroke-dashoffset:63;transform-box:fill-box;transform-origin:center;transform:rotate(-90deg);animation:tm 6s linear infinite}
+.mapr .tm{fill:none;stroke:#5d87ff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:63;stroke-dashoffset:63;transform-box:fill-box;transform-origin:center;transform:rotate(-90deg);animation:tm 6s linear infinite}
 @keyframes tm{0%{stroke-dashoffset:63;opacity:1}50%{stroke-dashoffset:0;opacity:1}62%,100%{stroke-dashoffset:0;opacity:0}}
 .mapr .pp{fill:#9aa8c2;animation:pp 6s linear infinite}
-@keyframes pp{0%,49%{fill:#9aa8c2}52%,100%{fill:#4f74c4}}
+@keyframes pp{0%,49%{fill:#9aa8c2}52%,100%{fill:#5d87ff}}
 .mapr .mail{opacity:0;animation:mail 6s ease infinite}
 .mapr .stay .tm,.mapr .stay .pp,.mapr .stay .mail{animation-delay:var(--d)}
 @keyframes mail{0%,52%{opacity:0;transform:scale(.4)}58%{opacity:1;transform:scale(1.15)}62%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:translateY(-6px)}}
 .mapr-lg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
 .mapr-lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.mapr-lg .g{background:#b4bfd3}.mapr-lg .b{background:#4f74c4}
+.mapr-lg .g{background:#b4bfd3}.mapr-lg .b{background:#5d87ff}
 
 @media screen and (max-width:1180px){
   .media{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -258,7 +258,7 @@
 }
 
 /* 앱푸시 잠금화면 */
-.chscr.lock{background:linear-gradient(165deg,#dce6fa 0%,#b9cbef 55%,#9fb6e6 100%);padding:0 9px;display:flex;flex-direction:column;gap:8px}
+.chscr.lock{background:linear-gradient(165deg,#e0e9ff 0%,#c3d3ff 55%,#a6bcff 100%);padding:0 9px;display:flex;flex-direction:column;gap:8px}
 .lk-time{text-align:center;color:#fff;padding:34px 0 18px}
 .lk-time small{display:block;font-size:11px;opacity:.9}
 .lk-time b{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
