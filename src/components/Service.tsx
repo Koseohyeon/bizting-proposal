@@ -76,15 +76,18 @@ export function Media() {
         <SectionHead
           eyebrow="02 · Media & Price"
           title={<><em>매체</em>별 <em>단가</em>를 한눈에</>}
-          lead={'매체마다 최소 발송 건수와 단가가 다릅니다.'}
+          lead={<>매체사별 단가를 확인하세요 <span className="vat-badge">모든 단가 VAT 별도</span></>}
         />
 
         <div className="media">
           <Reveal className="mc mc-skt">
             <div className="skt-logo"><MediaLogo k="skt" /></div>
             <div>
-              <span className="tag solid">추천 · {BRANDS.skt.type}</span>
-              <div className="num">수신 동의 <b>{BRANDS.skt.members}</b></div>
+              <div className="mc-line">
+                <span className="tag solid">추천 · {BRANDS.skt.type}</span>
+                <span className="num">수신 동의 <b>{BRANDS.skt.members}</b></span>
+              </div>
+              <p className="mc-desc">단말기 데이터로 위치·접속·방문·통화 이력까지 찾는 정밀 타겟팅</p>
             </div>
             <PriceBox {...SKT_CARD.price} />
           </Reveal>
@@ -100,7 +103,7 @@ export function Media() {
             )
           })}
         </div>
-        <p className="note">단가는 모두 VAT 별도입니다. <strong>분양 광고는 SKT 최소 2만 건 이상, 대행 발송으로만 진행합니다.</strong> 앱푸시는 최소 집행 금액 50만 원부터입니다.</p>
+        <p className="note"><span className="vat-strong">단가는 모두 VAT 별도입니다.</span> <strong>분양 광고는 SKT 최소 2만 건 이상, 대행 발송으로만 진행합니다.</strong> 앱푸시는 최소 집행 금액 50만 원부터입니다.</p>
       </div>
     </section>
   )

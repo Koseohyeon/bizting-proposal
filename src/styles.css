@@ -109,7 +109,7 @@ section{position:relative}
 .pushlg span{color:var(--blue)}
 
 /* media */
-.media{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:52px}
+.media{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
 .mc{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:var(--r);padding:26px 24px;background:#fff;transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
 .mc:hover{transform:translateY(-4px);border-color:var(--blue3)}
 .mc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}

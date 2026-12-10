@@ -335,3 +335,20 @@
 .si-ex li{padding:9px 12px}
 .si-ex li.send{grid-column:1 / -1}
 @media screen and (max-width:560px){.si-trait ul,.si-ex ol{grid-template-columns:minmax(0,1fr)}}
+
+/* 단가 안내: VAT 별도 강조 */
+.vat-badge{display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;font-weight:700;color:#fff;background:var(--blue);padding:4px 12px;border-radius:99px;letter-spacing:-.01em}
+.vat-strong{font-weight:700;color:var(--blue2)}
+.mc.mc-skt .mc-desc{margin-top:8px;font-size:14px;color:var(--body);max-width:420px}
+
+/* SKT 카드: 로고 | 설명 | 단가를 한 줄로 정돈 */
+.mc.mc-skt{background:#fff;border-color:var(--blue3);padding:26px 34px;gap:34px;box-shadow:0 20px 40px -34px rgba(63,104,232,.5)}
+.mc.mc-skt .skt-logo{background:none;border:0;border-radius:0;padding:0 34px 0 0;border-right:1.5px solid var(--line)}
+.mc.mc-skt .skt-logo img{height:34px}
+.mc-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mc.mc-skt .mc-line .num{margin:0;font-size:14.5px}
+.mc.mc-skt .mc-line .num b{font-size:19px}
+.mc.mc-skt .mc-desc{margin-top:8px}
+.mc.mc-skt .price3{border:0;background:var(--tint);border-radius:16px}
+.mc.mc-skt .price3 > div + div{border-left-color:#fff}
+@media screen and (max-width:980px){.mc.mc-skt .skt-logo{border-right:0;padding:0}}
