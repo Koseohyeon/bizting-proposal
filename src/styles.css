@@ -370,7 +370,8 @@ footer{background:var(--blue);color:#eaf0ff;font-size:12px;text-align:center;pad
   /* 본문 쪽은 위에서부터 같은 여백으로 시작해 제목 위치를 모든 쪽에서 맞춘다 (표지·마지막 장은 가운데) */
   .sec{align-items:flex-start;padding-top:130px}
   /* 섹션 머리(소제목·제목·설명)는 쪽 배율(--z)과 상관없이 모든 쪽에서 같은 크기로 (배율로 나눠 되돌린다) */
-  .sec .eyebrow{font-size:calc(19px / var(--z,1))}
+  .sec .eyebrow{font-size:calc(19px / var(--z,1));gap:calc(14.7px / var(--z,1))}
+  .sec .eyebrow::before{width:calc(11.8px / var(--z,1));height:calc(11.8px / var(--z,1));border-width:calc(2.2px / var(--z,1))}
   .sec .h2{font-size:calc(64px / var(--z,1));line-height:1.28}
   .sec .lead{font-size:calc(24px / var(--z,1));max-width:none}
   /* 쪽마다 오른쪽 위에 비즈팅 로고 */

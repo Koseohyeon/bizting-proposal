@@ -39,7 +39,28 @@ function fitSlides() {
     }
     w.style.width = `${Math.min(2400, 2250 / pick)}px`
   })
+  alignEyebrows()
   document.body.dataset.fit = 'done'
+}
+
+/** 본문 쪽 소제목(.eyebrow)을 첫 본문 쪽(강점)과 같은 자리에 맞춘다. 쪽 배율이 달라도 모든 쪽에서 같은 위치 */
+function alignEyebrows() {
+  const rel = (el: HTMLElement, slide: HTMLElement) => {
+    const a = el.getBoundingClientRect(), b = slide.getBoundingClientRect()
+    return { x: a.left - b.left, y: a.top - b.top }
+  }
+  const list = Array.from(document.querySelectorAll<HTMLElement>('.sec > .wrap .eyebrow'))
+  list.forEach((e) => { e.style.position = 'relative'; e.style.left = '0px'; e.style.top = '0px' })
+  const ref = document.querySelector<HTMLElement>('#why .eyebrow')
+  if (!ref) return
+  const target = rel(ref, ref.closest('.sec') as HTMLElement)
+  list.forEach((e) => {
+    const slide = e.closest('.sec') as HTMLElement
+    const z = parseFloat((e.closest('.wrap') as HTMLElement).style.zoom || '1')
+    const now = rel(e, slide)
+    e.style.left = `${(target.x - now.x) / z}px`
+    e.style.top = `${(target.y - now.y) / z}px`
+  })
 }
 
 export default function App() {
