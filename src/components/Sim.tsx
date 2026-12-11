@@ -13,27 +13,27 @@ const MEDIA_LIST: { key: MediaKey; sender: string; tag?: string }[] = SIM_KEYS.m
 })
 
 /** 문자(LMS·MMS)와 앱푸시는 도착 방식이 다르다 */
-const ARRIVE = { msg: '매체 공식 채널로 도착', push: '앱 푸시 알림으로 도착' }
+const ARRIVE = { msg: '매체 공식 채널로 도착', push: '앱 알림으로 도착' }
 
 /** 매체 특성: 어떤 고객을 찾을 수 있는지 */
 function traitOf(k: MediaKey) {
   if (k === 'skt') {
     return {
       title: SKT_CARD.title,
-      members: `수신 동의 ${BRANDS.skt.members}`,
-      points: ['실시간 체류 위치', ...SKT_TARGETS.map((t) => t.title)],
+      members: `광고 동의 고객 ${BRANDS.skt.members}`,
+      points: ['지금 머무는 위치', ...SKT_TARGETS.map((t) => t.title)],
       segments: [] as string[],
     }
   }
   const m = MEDIA.find((x) => x.key === k)!
   const b = k === 'push' ? null : BRANDS[k]
-  return { title: m.title, members: b ? `수신 동의 ${b.members}` : (m.members ?? ''), points: m.points, segments: m.segments }
+  return { title: m.title, members: b ? `광고 동의 고객 ${b.members}` : (m.members ?? ''), points: m.points, segments: m.segments }
 }
 
 /** 매체마다 쓸 수 있는 데이터가 다르다. 위치(실시간 체류)는 SKT만 가능 */
 const CONDS_BY: Record<MediaKey, { k: string; v: string; ex?: string }[]> = {
   skt: [
-    { k: '세부 조건', v: '매장 반경 500m · 10분 이상 체류' },
+    { k: '세부 조건', v: '매장 반경 500m · 10분 이상 머문 고객' },
     { k: '성별 · 연령', v: '여성 25~39세' },
   ],
   kb: [
@@ -73,7 +73,7 @@ export function TargetSim() {
   return (
     <div className="sim">
       <div className="sim-media">
-        <span className="lb">매체별 특성을 살린 정밀 타겟팅<small>매체를 눌러 비교해 보세요</small></span>
+        <span className="lb">매체마다 다른 강점으로 딱 맞는 고객 찾기<small>매체를 눌러 비교해 보세요</small></span>
         <div className="logos">
           {MEDIA_LIST.map((x, i) => (
             <button key={x.key} type="button" className={i === mi ? 'on' : ''} aria-pressed={i === mi} onClick={() => setMi(i)}>
@@ -88,7 +88,7 @@ export function TargetSim() {
         {/* 매체 특성 + 예시 조건 */}
         <div className="sim-cond">
           <div className="si-trait">
-            <div className="si-head"><div><small>이런 타겟팅 조건으로 고객을 찾을 수 있습니다</small><h4>{t.title}</h4></div><span>{t.members}</span></div>
+            <div className="si-head"><div><small>이런 조건으로 고객을 찾을 수 있습니다</small><h4>{t.title}</h4></div><span>{t.members}</span></div>
             <ul>{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
             {t.segments.length > 0 && <div className="si-seg">{t.segments.map((x) => <span key={x}>{x}</span>)}</div>}
           </div>
@@ -122,7 +122,7 @@ export function TargetSim() {
 export function TargetSimAll() {
   return (
     <div className="sim-all">
-      <p className="sa-head">이런 타겟팅 조건으로 고객을 찾을 수 있습니다</p>
+      <p className="sa-head">이런 조건으로 고객을 찾을 수 있습니다</p>
       {MEDIA_LIST.map((x) => {
         const t = traitOf(x.key)
         const channel = CHANNELS.find((c) => c.key === x.key)

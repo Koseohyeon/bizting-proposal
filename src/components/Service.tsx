@@ -9,8 +9,8 @@ export function Why() {
       <div className="wrap">
         <SectionHead
           eyebrow="Why Bizting"
-          title={<>고객 DB가 없어도,<br /><em>원하는 고객</em>을 찾아 보냅니다</>}
-          lead={'비즈팅은 매체사가 가진 데이터로 고객을 찾습니다.'}
+          title={<>고객 명단이 없어도,<br /><span className="ln"><em>원하는 고객</em>을 바로 찾아 보냅니다</span></>}
+          lead={'통신사·카드사 등이 가진 데이터로, 우리 상품에 관심 있을 고객을 대신 찾아 드립니다.'}
         />
         <div className="why-str">
           {STRENGTHS.map((x, i) => (
@@ -19,7 +19,7 @@ export function Why() {
         </div>
 
         <Reveal className="why-tg">
-          <div className="hd"><h3>이런 타겟팅이 가능합니다</h3></div>
+          <div className="hd"><h3>이런 고객에게 보낼 수 있습니다</h3></div>
           <div className="grid">
             {TARGETING.map((g) => (
               <div key={g.group} className="tg">
@@ -41,8 +41,8 @@ export function About() {
       <div className="wrap">
         <SectionHead
           eyebrow="01 · What is Bizting"
-          title={<><em>조건만 고르면</em><br />매체 데이터가 고객을 찾습니다</>}
-          lead={'매체를 고르면, 그 매체에서 쓸 수 있는 조건과 도착 화면을 볼 수 있습니다.'}
+          title={<><em>조건만 고르면</em><br /><span className="ln">매체 데이터가 고객을 찾습니다</span></>}
+          lead={'매체를 고르면, 사용할 수 있는 조건과 발송 예시를 확인할 수 있어요.'}
         />
         <Reveal delay={2}><TargetSim /></Reveal>
         <TargetSimAll />
@@ -60,8 +60,8 @@ function PriceBox({ min, lms, mms, count, countLabel }: Price) {
           <div><small>{countLabel ?? '발송 건수'}</small><b>{count}</b></div>
         ) : (
           <>
-            <div><small>LMS(텍스트)</small><b>{lms}</b></div>
-            <div><small>MMS(이미지)</small><b>{mms}</b></div>
+            <div><small>글자형(LMS)</small><b>{lms}</b></div>
+            <div><small>이미지형(MMS)</small><b>{mms}</b></div>
           </>
         )}
       </div>
@@ -76,7 +76,7 @@ export function Media() {
         <SectionHead
           eyebrow="02 · Media & Price"
           title={<><em>매체</em>별 <em>단가</em>를 한눈에</>}
-          lead={<>매체사별 단가를 확인하세요 <span className="vat-badge">모든 단가 VAT 별도</span></>}
+          lead={<>매체사별 단가를 확인하세요 <span className="vat-badge">모든 단가 부가세 별도</span></>}
         />
 
         <div className="media">
@@ -85,9 +85,9 @@ export function Media() {
             <div>
               <div className="mc-line">
                 <span className="tag solid">추천 · {BRANDS.skt.type}</span>
-                <span className="num">수신 동의 <b>{BRANDS.skt.members}</b></span>
+                <span className="num">광고 동의 고객 <b>{BRANDS.skt.members}</b></span>
               </div>
-              <p className="mc-desc">단말기 데이터로 위치·접속·방문·통화 이력까지 찾는 정밀 타겟팅</p>
+              <p className="mc-desc">휴대폰 이용 데이터로 위치·앱 이용·방문·전화 이력까지, 원하는 고객만 정확히 찾습니다</p>
             </div>
             <PriceBox {...SKT_CARD.price} />
           </Reveal>
@@ -97,13 +97,13 @@ export function Media() {
             return (
               <Reveal key={m.key} delay={i} className={`mc ${m.key}`}>
                 <div className="top"><MediaLogo k={m.key} /><span className="type">{brand?.type ?? '앱 광고'}</span></div>
-                <div className="num">{brand ? <>수신 동의 <b>{brand.members}</b></> : <b>{m.members}</b>}</div>
+                <div className="num">{brand ? <>광고 동의 고객 <b>{brand.members}</b></> : <b>{m.members}</b>}</div>
                 <PriceBox {...m.price} />
               </Reveal>
             )
           })}
         </div>
-        <p className="note"><span className="vat-strong">단가는 모두 VAT 별도입니다.</span> <strong>분양 광고는 SKT 최소 2만 건 이상, 대행 발송으로만 진행합니다.</strong> 앱푸시는 서비스 단가 140원, 최소 1만 건부터 집행합니다.</p>
+        <p className="note"><span className="vat-strong">단가는 모두 부가세 별도입니다.</span> <strong>분양 광고는 SKT 2만 건 이상부터, 대행 발송으로만 진행합니다.</strong> 앱푸시는 건당 140원, 1만 건부터 보낼 수 있습니다.</p>
       </div>
     </section>
   )
@@ -163,19 +163,19 @@ export function Skt() {
         <div className="head">
           <div>
             <Reveal className="badge"><MediaLogo k="skt" /><span className="rec">비즈팅 추천</span></Reveal>
-            <Reveal as="h2" delay={1} className="h2">단말기 특성의 압도적인 타겟팅,<br /><em>SKT 타겟팅</em></Reveal>
-            <Reveal as="p" delay={2} className="lead"><Lines text={'단말기 데이터를 바탕으로, 고객이 어디에 있고 무엇을 했는지까지 세밀하게 찾아 보냅니다.'} /></Reveal>
+            <Reveal as="h2" delay={1} className="h2"><span className="ln">휴대폰 단말기 데이터로 콕 집어서,</span><br /><em>SKT 타겟팅</em></Reveal>
+            <Reveal as="p" delay={2} className="lead"><Lines text={'휴대폰 이용 데이터로, 고객이 지금 어디에 있고 무엇을 했는지까지 알고 정확히 보낼 수 있습니다.'} /></Reveal>
           </div>
-          <div className="big1700" ref={ref}><Counter to={1700} run={inView} />만+<small>SKT 마케팅 수신 동의 고객</small></div>
+          <div className="big1700" ref={ref}><Counter to={1700} run={inView} />만+<small>광고 받기에 동의한 SKT 고객</small></div>
         </div>
 
         <div className="tgrid">
           <Reveal className="tile feat">
             <div>
               <div className="no">TARGET 01 · 가장 많이 쓰는 조건</div>
-              <h4>실시간 체류 위치</h4>
-              <p>특정 장소 반경 안에 정해진 시간 이상 머문 고객에게 바로 메시지를 보냅니다. 매장·행사장·경쟁사 주변을 지나는 고객을 놓치지 마세요.</p>
-              <div className="ex">예) 영등포역 반경 500m · 10분 이상 체류 · 20~40대</div>
+              <h4>지금 머무는 위치</h4>
+              <p>특정 장소에 일정 시간 이상 머문 고객에게 실시간으로 메시지를 보낼 수 있습니다.<br className="br" /> 매장·행사장·경쟁사 주변에 있는 고객을 놓치지 않고 만나보세요.</p>
+              <div className="ex">예) 영등포역 반경 500m · 10분 이상 머문 · 20~40대</div>
             </div>
             <MapRadar />
           </Reveal>
@@ -190,7 +190,7 @@ export function Skt() {
           <Reveal delay={1} className="tile tile-base">
             <div className="no">+ 기본 조건</div>
             <h4>성별 · 연령</h4>
-            <p>모든 조건에 성별·연령을 함께 걸 수 있습니다.</p>
+            <p>어떤 조건에도 성별·연령을 더해 더 좁혀서 보낼 수 있습니다.</p>
             <div className="ex">예) 여성 · 25~44세</div>
           </Reveal>
         </div>

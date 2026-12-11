@@ -4,7 +4,7 @@
 // 사이트의 'PDF 다운로드' 버튼과 같은 인쇄 레이아웃(?print, A4)을 Edge/Chrome 헤드리스로 저장한다.
 import { createServer } from 'vite'
 import { spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,14 +28,54 @@ await server.listen()
 const url = (server.resolvedUrls?.local?.[0] ?? 'http://localhost:5189/') + '?print'
 
 const profile = mkdtempSync(join(tmpdir(), 'bizting-pdf-'))
-// spawnSync를 쓰면 이벤트 루프가 막혀 같은 프로세스의 개발 서버가 응답하지 못한다
-const status = await new Promise((done) => spawn(exe, [
+const PORT = 9341
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+// 인쇄 화면(@media print, 1600px 폭)으로 에뮬레이션한 상태에서 쪽마다 자동 맞춤(fitSlides)이 돌게 하려고
+// 개발자 도구 프로토콜(CDP)로 브라우저를 직접 제어해 PDF를 저장한다.
+const browser = spawn(exe, [
   '--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${profile}`,
-  '--no-pdf-header-footer', '--run-all-compositor-stages-before-draw', '--virtual-time-budget=15000',
-  `--print-to-pdf=${out}`, url,
-], { stdio: 'ignore' }).on('exit', done).on('error', () => done(1)))
-rmSync(profile, { recursive: true, force: true })
-const ok = status === 0 && existsSync(out)
+  `--remote-debugging-port=${PORT}`, 'about:blank',
+], { stdio: 'ignore' })
+let ok = false
+try {
+  let target
+  for (let i = 0; i < 60 && !target; i++) {
+    try {
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()
+      target = list.find((t) => t.type === 'page')
+    } catch { /* 아직 뜨는 중 */ }
+    if (!target) await sleep(250)
+  }
+  if (!target) throw new Error('브라우저에 연결하지 못했습니다')
+  const ws = new WebSocket(target.webSocketDebuggerUrl)
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej })
+  let id = 0
+  const pending = new Map()
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id) } }
+  const send = (method, params = {}) => new Promise((res) => { const n = ++id; pending.set(n, res); ws.send(JSON.stringify({ id: n, method, params })) })
+  await send('Emulation.setDeviceMetricsOverride', { width: 2400, height: 1350, deviceScaleFactor: 1, mobile: false })
+  await send('Emulation.setEmulatedMedia', { media: 'print' })
+  await send('Page.navigate', { url })
+  // 쪽 맞춤은 0·0.6·2·5초에 돈다. 끝난 표시가 뜬 뒤 마지막 실행까지 기다린다
+  for (let i = 0; i < 60; i++) {
+    const r = await send('Runtime.evaluate', { expression: "document.body && document.body.dataset.fit === 'done'" })
+    if (r.result?.result?.value) break
+    await sleep(500)
+  }
+  await sleep(6000)
+  await send('Emulation.clearDeviceMetricsOverride')
+  await sleep(500)
+  const pdf = await send('Page.printToPDF', { printBackground: true, preferCSSPageSize: true })
+  if (!pdf.result) throw new Error(JSON.stringify(pdf.error))
+  writeFileSync(out, Buffer.from(pdf.result.data, 'base64'))
+  ws.close()
+  ok = existsSync(out)
+} catch (e) {
+  console.error(String(e))
+}
+spawn('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { stdio: 'ignore' })
+await sleep(800)
+try { rmSync(profile, { recursive: true, force: true }) } catch { /* 잠겨 있으면 임시 폴더에 남겨 둔다 */ }
 console.log(ok ? `PDF 저장: ${out}` : 'PDF 생성 실패')
 // Windows + Node 24에서 vite 서버를 정상 종료하면 프로세스가 비정상 종료 코드로 끝나는 일이 있어 바로 끝낸다
 process.exit(ok ? 0 : 1)

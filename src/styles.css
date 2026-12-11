@@ -174,7 +174,8 @@ section{position:relative}
 .story div{border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
 .story h6{font-size:11.5px;letter-spacing:.14em;color:var(--blue);font-weight:600;margin-bottom:6px}
 .story p{font-size:14px;color:var(--body)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+@media screen and (max-width:560px){.split{grid-template-columns:minmax(0,1fr)}}
 .split.one{grid-template-columns:1fr}
 .split .s{border-radius:20px;padding:18px;background:var(--tint)}
 .split .s h6{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:10px}
@@ -210,11 +211,11 @@ td b{color:var(--blue2);font-weight:600}
 .an.core{background:var(--blue);border-color:var(--blue)}
 .an.core h5{color:#fff}.an.core p{color:#dfe7f8}
 .an h5{font-size:16px;color:var(--ink);font-weight:600;margin-bottom:6px}
-.an p{font-size:13px;color:var(--muted);white-space:pre-line}
+.an p{font-size:13px;color:var(--muted)}
 .pipe{width:40px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--blue) 0 30%,var(--line) 30%);background-size:200% 100%;animation:flow 1.6s linear infinite}
 @keyframes flow{from{background-position:100% 0}to{background-position:-100% 0}}
 .outcome{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.outcome > div{border-radius:22px;padding:22px;background:#fff;border:1.5px solid var(--line)}
+.outcome > div{border-radius:22px;padding:22px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .outcome b{display:block;font-size:16px;color:var(--ink);font-weight:600;margin-bottom:4px}
 .outcome p{font-size:14px;color:var(--body)}
 
@@ -334,40 +335,40 @@ footer{background:var(--blue);color:#eaf0ff;font-size:12px;text-align:center;pad
 /* ───────── 인쇄 · PDF 저장 ─────────
    주소 끝에 ?print 를 붙여 열고 Ctrl+P → 'PDF로 저장' (배경 그래픽 켜기).
    페이지는 데스크톱 레이아웃이 나오도록 1280px 폭으로 잡았다. */
-/* 본문 쪽은 위아래 여백을 둬서 카드·섹션이 종이 끝에 붙어 잘려 보이지 않게 하고,
-   표지(cover)와 마지막 장(last)은 여백 없이 배경을 꽉 채운다 */
-@page{size:A4 landscape;margin:8mm 0}
-@page cover{margin:0}
-@page last{margin:0}
+/* PDF는 PPT처럼 16:9 슬라이드(2400×1350px)로 만든다. 쪽마다 한 장면이며,
+   내용 크기는 App.tsx의 자동 맞춤(--fit)이 쪽 높이에 맞춰 정한다 */
+@page{size:2400px 1350px;margin:0}
 @media print{
-  /* A4 가로(297mm ≈ 1123px)에 1600px 레이아웃을 맞춘다 → 한 쪽 = 1600 × 1131px (여백 제외 약 1045px) */
-  html{zoom:.7016;width:1600px;-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:auto}
-  .nav,.progress,.fcta,.pf .hint,.filters{display:none!important}
+  html,body{width:2400px;-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:auto}
+  .nav,.progress,.fcta,.pf .hint,.filters,footer{display:none!important}
   .strip .it{box-shadow:none}
-  /* vw 단위는 zoom을 따르지 않으므로 1280px 화면 기준 값으로 고정한다 */
+  /* vw 단위 글자는 인쇄용 고정값 */
   .wrap{width:1440px}
   .h2{font-size:44px}
   .hero h1{font-size:61px}
   .big1700{font-size:90px}
   .contact h2{font-size:48px}
   .pnet-total b{font-size:68px}
-  .skt,.push-sec{margin:24px 40px}
   *{animation:none!important;transition:none!important}
   .rv{opacity:1!important;transform:none!important}
-  /* 표지: 첫 화면 + 매체 로고 줄로 한 쪽을 채운다 */
-  .hero,.strip{page:cover}
-  .hero{min-height:1010px;display:flex;align-items:center;padding:40px 0 120px}
-  /* 섹션은 쪽마다 강제로 나누지 않고, 한 쪽에 들어가면 통째로 넘긴다 (빈 쪽 줄이기) */
-  .sec{padding:44px 0;break-inside:avoid}
-  .sec .h2,.sec .eyebrow{break-after:avoid}
-  /* 마지막 장: 문의 섹션이 한 쪽을 꽉 채우게 */
-  .contact,footer{page:last}
-  .contact{break-before:page;min-height:1075px;display:flex;align-items:center}
-  .contact button.btn{display:none}
-  /* 인쇄본에는 '눌러 보세요' 같은 조작 안내를 빼고, 이어진 화면 전환은 첫 상태로 둔다 */
   .sim-media .lb small{display:none}
+  .contact button.btn{display:none}
   .case,.mc,.tile,.chcol,.pm,.pmom,.pc,.ri,.mode,.arch,.outcome > div,.ao,.chwhy > div,.sim{break-inside:avoid}
-  .contact{margin-top:0;border-radius:0}
+  /* 표지: 히어로 + 매체 로고 줄이 슬라이드 한 장 */
+  .hero{height:1060px;min-height:0;padding:0;position:relative;overflow:hidden}
+  .strip{break-after:page}
+  .strip > .wrap{zoom:1.35}
+  /* PDF 3쪽: 매체 고르기 안내 문구는 화면 전용 */
+  #about .lead,.sa-head{display:none}
+  /* 본문·마무리: 섹션 하나 = 슬라이드 한 장 (여백·둥근 모서리 없이 꽉 채움) */
+  .sec,.contact{position:relative;height:1347px;min-height:0;padding:0;margin:0;overflow:hidden;break-before:page;border-radius:0}
+  .sec,.contact,.hero{contain:layout paint}
+  .sec.skt,.sec.push-sec{border-radius:0;margin:0}
+  /* 내용 상자는 슬라이드 정중앙에 둔다(absolute+transform은 인쇄 때 쪽이 줄어들어 flex로). 배율은, 자동 맞춤 배율(zoom)로 키우거나 줄인다 */
+  .hero,.sec,.contact{display:flex;align-items:center;justify-content:center}
+  .hero > .wrap,.sec > .wrap,.contact > .wrap{flex:none;margin:0}
+  /* 쪽마다 오른쪽 위에 비즈팅 로고 */
+  .hero::after,.sec::after{content:"";position:absolute;top:39px;right:66px;width:186px;height:50px;background:url('/assets/bizting_logo.png') no-repeat right center/contain}
   /* 레퍼런스: 대표 3건을 한 쪽에 3열로. 카드 안은 휴대폰 | 제목, 아래에 성과·스토리 */
   .cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
   .case{grid-template-columns:150px minmax(0,1fr);gap:14px 18px;padding:22px;border-radius:28px;align-content:start}
@@ -385,38 +386,24 @@ footer{background:var(--blue);color:#eaf0ff;font-size:12px;text-align:center;pad
   .split .s{padding:14px}
   .case .pf{height:210px}
   .case .story div{padding:8px 12px}
-  .more-cases{margin-top:14px;padding:14px 22px}
-  /* 앱푸시: 한 쪽에 들어가도록 3단(네트워크 | 타겟팅 방식 | 사례) + 아래 순간 성과 */
-  .push-sec .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;align-items:start}
-  .push-sec .wrap > *{grid-column:1/-1}
-  .push-sec .eyebrow{justify-self:start}
-  .push-sec .pnet{grid-column:1;grid-row:4;margin-top:22px;grid-template-columns:minmax(0,1fr);gap:12px}
-  .push-sec .pnet-total{padding:22px 26px}
-  .push-sec .pmode{grid-column:2;grid-row:4;margin-top:22px;grid-template-columns:minmax(0,1fr);gap:12px}
-  .push-sec .pcase{grid-column:3;grid-row:4;margin-top:22px;grid-template-columns:minmax(0,1fr);gap:12px}
-  .push-sec .pmom{grid-row:5;margin-top:16px;padding:22px 26px}
-  .push-sec .pmom-grid{margin-top:14px}
-  .push-sec .wrap > .note{grid-row:6}
-  /* 한 쪽보다 조금 긴 섹션은 살짝 줄여서 한 쪽에 맞춘다 */
-  #cases{zoom:.88}
-  .push-sec{zoom:.78}
-  /* 내용이 적은 쪽은 키워서 쪽을 채운다 (가로는 1440px를 넘지 않게 wrap 폭을 줄임) */
-  /* zoom은 min-height에도 곱해지므로 쪽 높이(1040px)를 배율로 나눠 둔다 */
-  #media{zoom:1.18;min-height:881px}
-  #media > .wrap{width:1220px}
-  .more-cases{break-before:avoid}
-  /* 쪽마다 한 섹션: 섹션이 쪽 높이(여백 8mm×2 제외 ≈ 1045px)를 채우고 내용은 세로 가운데 */
-  .sec{break-before:page;min-height:1040px;display:flex;flex-direction:column;justify-content:center}
-  .sec > .wrap{width:1440px}
-  .skt,.push-sec{margin:0 40px}
-  .skt{min-height:1036px}
-  #cases{min-height:1180px}
-  .push-sec{min-height:1330px}
-  /* 쪽마다 오른쪽 위에 비즈팅 로고 */
-  .hero,.sec{position:relative}
-  .hero::after,.sec::after{content:"";position:absolute;top:30px;right:52px;width:120px;height:32px;background:url('/assets/bizting_logo.png') no-repeat right center/contain}
-  #cases::after{top:34px;right:59px;width:136px;height:36px}
-  .push-sec::after{top:38px;right:67px;width:154px;height:41px}
+  /* 사례 아래 안내는 상자 없이 한 줄 글로 */
+  #cases .more-cases{margin-top:18px;padding:0 4px;background:none;border:0;border-radius:0;box-shadow:none}
+  /* 사례 카드: 카드 폭이 넉넉하니 글씨를 키운다 */
+  #cases .case h3{font-size:24px}
+  #cases .case .meta2{font-size:15px}
+  #cases .case .ind span,#cases .case .ind{font-size:14px}
+  #cases .split .s h6{font-size:16px}
+  #cases .split .bars .r{font-size:15px}
+  #cases .split .bars .r span{width:56px}
+  #cases .split .bars .r b{width:64px}
+  #cases .conds dd{font-size:15px;grid-template-columns:96px minmax(0,1fr)}
+  #cases .conds dt,#cases .conds > b,#cases .conds small{font-size:14px}
+  /* 앱푸시는 두 쪽(Push.tsx PRINT 분기): ① 네트워크 + 보내는 방식 ② 순간별 반응 + 성과. 두 번째 쪽 제목이 소제목을 대신한다 */
+  .push-b .pmom-head h4{display:none}
+  .push-b .pmom-head{justify-content:flex-end}
+  .push-b .pmom-grid{margin-top:8px}
+  /* 3쪽 매체 5종: 예시 조건 상자는 빼고 글씨를 키운다 */
+  .sim-all .sa-ex{display:none}
 }
 
 /* 좁은 화면에서 필터 줄(-5vw 여백)이 스크롤바 폭만큼 넘쳐 가로 스크롤이 생기지 않게 */
@@ -430,6 +417,15 @@ main{overflow-x:clip}
 /* 줄바꿈: 제목은 줄 길이를 고르게, 문단은 마지막 줄에 한두 단어만 남지 않게 */
 h1,h2,h3,h4,h5,h6{text-wrap:balance}
 p,li,.note,.tile .ex{text-wrap:pretty}
+/* 2~3줄짜리 짧은 문단·목록은 줄 길이를 고르게 (끝줄에 '있는 고객'처럼 꼬리만 남지 않게) */
+p,li,dd,.note,.ex,.fit,.mc-desc{text-wrap:balance}
+/* 태블릿·모바일: 줄이 넘치는 문단은 줄 길이를 고르게 나눠 끝줄에 한두 단어만 남지 않게 */
+@media screen and (max-width:1180px){p,li,dd,span,small,b,div,.note,.ex,.fit{text-wrap:balance}}
+@media screen and (max-width:560px){.btn{white-space:nowrap}}
+/* 제목 속 강조 문구(em)는 가능하면 한 덩어리로 다음 줄에 넘긴다 */
+@media screen and (max-width:980px){h1 em,h2 em,h3 em,h4 em{display:inline-block}}
+/* 줄로 나눠 둔 문장(.ln)은 좁은 화면에서 한 덩어리로 넘기고, 넘칠 땐 그 안에서 고르게 나눈다 */
+@media screen and (max-width:1180px){.ln{display:inline-block;text-wrap:balance}}
 .lead{max-width:920px}
 @media screen and (max-width:560px){.br{display:none}}
 @media screen and (max-width:1180px){
@@ -479,14 +475,14 @@ p,li,.note,.tile .ex{text-wrap:pretty}
   .sa-logo{height:30px;display:flex;align-items:center;justify-content:center;gap:8px}
   .sa-logo img{height:24px;width:auto}
   .sa-logo em{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);padding:2px 8px;border-radius:99px}
-  .sa-phone{zoom:.7;display:flex;justify-content:center}
-  .sa-trait b{display:block;font-size:15px;color:var(--ink);font-weight:700;line-height:1.35}
-  .sa-trait small{display:block;font-size:11.5px;font-weight:600;color:var(--blue2);margin:3px 0 8px}
-  .sa-trait ul{list-style:none;counter-reset:sa;display:grid;gap:4px;font-size:12px;color:var(--body)}
-  .sa-trait li{counter-increment:sa;display:flex;gap:7px;align-items:baseline}
-  .sa-trait li::before{content:counter(sa,decimal-leading-zero);flex:none;font-size:10.5px;font-weight:700;color:var(--blue)}
-  .sa-seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-  .sa-seg span{font-size:10.5px;color:var(--blue2);background:var(--tint);border:1px solid var(--line);padding:2px 7px;border-radius:99px}
+  .sa-phone{zoom:.62;display:flex;justify-content:center}
+  .sa-trait b{display:block;font-size:19px;color:var(--ink);font-weight:700;line-height:1.35}
+  .sa-trait small{display:block;font-size:14px;font-weight:600;color:var(--blue2);margin:4px 0 10px}
+  .sa-trait ul{list-style:none;counter-reset:sa;display:grid;gap:6px;font-size:15px;color:var(--body)}
+  .sa-trait li{counter-increment:sa;display:flex;gap:8px;align-items:baseline}
+  .sa-trait li::before{content:counter(sa,decimal-leading-zero);flex:none;font-size:13px;font-weight:700;color:var(--blue)}
+  .sa-seg{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .sa-seg span{font-size:13px;color:var(--blue2);background:var(--tint);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
   .sa-ex{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:5px}
   .sa-ex small{font-size:10.5px;color:var(--muted)}
   .sa-ex p{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.35}

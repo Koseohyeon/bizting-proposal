@@ -42,7 +42,7 @@ function CaseCard({ c }: { c: CaseItem }) {
         </div>
         {c.conds && (
           <dl className="conds">
-            <dt>타겟 조건</dt>
+            <dt>보낸 고객 조건</dt>
             {c.conds.map(([k, v]) => <dd key={k}><b>{k}</b><span>{v}</span></dd>)}
           </dl>
         )}
@@ -81,7 +81,7 @@ export function Cases() {
       <div className="wrap">
         <SectionHead
           eyebrow="05 · References"
-          title={<>업종을 가리지 않고<br /><em>결과로 증명</em>했습니다</>}
+          title={<>업종을 가리지 않고<br /><span className="ln"><em>결과로 증명</em>했습니다</span></>}
           lead={'다양한 업종의 광고주가 비즈팅으로 고객을 찾고 있습니다.'}
         />
 
@@ -96,13 +96,13 @@ export function Cases() {
         <div className="cases">
           {visible.map((c) => <CaseCard key={c.title} c={c} />)}
           {list.length === 0 && (
-            <div className="ph"><b>이 업종 레퍼런스는 곧 추가됩니다</b>사례를 정리하고 있습니다.</div>
+            <div className="ph"><b>이 업종 사례는 곧 추가됩니다</b>사례를 정리하고 있습니다.</div>
           )}
         </div>
 
         {rest > 0 && (
           <button className="more" onClick={() => setShown(shown + PAGE)}>
-            레퍼런스 더보기
+            사례 더보기
           </button>
         )}
 
@@ -113,7 +113,7 @@ export function Cases() {
 
         <p className="note">
           *읽음률: 메시지를 열어본 비율<br />
-          *반응률(클릭률): 메시지 본문 내 URL 혹은 버튼을 클릭한 비율
+          *반응률(클릭률): 메시지 속 링크나 버튼을 누른 비율
         </p>
       </div>
     </section>

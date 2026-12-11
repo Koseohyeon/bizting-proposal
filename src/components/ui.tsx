@@ -68,7 +68,7 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 /** \n 자리에서 줄을 바꾼다. 모바일(560px 이하)에서는 줄바꿈을 풀어 자연스럽게 흐르게 한다 */
 export function Lines({ text }: { text: string }) {
   const parts = text.split('\n')
-  return <>{parts.map((t, i) => <span key={i}>{t}{i < parts.length - 1 && <> <br className="br" /></>}</span>)}</>
+  return <>{parts.map((t, i) => <span key={i} className="ln">{t}{i < parts.length - 1 && <> <br className="br" /></>}</span>)}</>
 }
 
 /** 섹션 머리말: 작은 제목 + 큰 제목 + 설명(문자열이면 \n 에서 줄바꿈) */

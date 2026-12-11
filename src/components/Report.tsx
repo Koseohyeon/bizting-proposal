@@ -23,10 +23,10 @@ export function Report() {
       <div className="wrap">
         <SectionHead
           eyebrow="04 · Real-time Report"
-          title={<>보내고 기다리지 마세요.<br /><em>실시간으로</em> 확인하세요</>}
+          title={<>보내고 기다리지 마세요.<br /><span className="ln"><em>실시간으로</em> 확인하세요</span></>}
         />
         <div className="rp-intro">
-          <Reveal as="p" delay={2} className="lead"><Lines text={'당일 보낸 캠페인의 성과부터 연령·성비, 지역별 통계까지 한눈에 살펴보세요!'} /></Reveal>
+          <Reveal as="p" delay={2} className="lead"><Lines text={'오늘 보낸 광고의 결과부터 연령·성별, 지역별 통계까지 한눈에 확인하세요!'} /></Reveal>
           <Reveal delay={2} className="excl">SKT 발송 전용 실시간 리포트</Reveal>
         </div>
 
@@ -45,7 +45,7 @@ export function Report() {
             </Reveal>
           ))}
         </div>
-        <p className="note">지역·연령·성별 데이터는 발송 후 96시간 동안 데이터를 수집합니다.</p>
+        <p className="note">지역·연령·성별 통계는 발송 후 96시간 동안 모입니다.</p>
       </div>
     </section>
   )

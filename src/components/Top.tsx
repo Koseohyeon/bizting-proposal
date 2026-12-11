@@ -83,18 +83,18 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="wrap">
         <div>
-          <span className="eyebrow">BIZTING · 데이터 타겟 메시지 광고</span>
-          <h1>고객 DB 없이도<br /><span className="hl">관심 있는 고객</span>에게<br />정확히 닿습니다</h1>
-          <p className="sub"><Lines text={'비즈팅은 통신사·카드사·포인트사의 데이터로\n우리 브랜드에 관심 가질 만한 고객을 찾아,\n광고 수신에 동의한 고객에게만 메시지를 보내는\n타겟 광고 서비스입니다.'} /></p>
+          <span className="eyebrow">BIZTING · 우리 고객을 찾아 보내는 메시지 광고</span>
+          <h1>고객 명단이 없어도<br /><span className="hl">관심 있는 고객</span>에게<br />정확히 닿습니다</h1>
+          <p className="sub"><Lines text={'통신사·카드사·포인트사가 가진 데이터로\n우리 브랜드에 관심 있을 고객을 직접 찾아, 정확하게 전달합니다.'} /></p>
           <div className="btns">
             <a href="#about" className="btn pri">서비스 알아보기 →</a>
-            <a href="#cases" className="btn ghost">업종별 레퍼런스</a>
+            <a href="#cases" className="btn ghost">업종별 실제 사례</a>
           </div>
         </div>
 
         <div className="stage" ref={stage}>
           <div className="float chip c1" data-depth="18"><i /><div>강남역 반경 500m<small>지금 10분 이상 머문 고객</small></div></div>
-          <div className="float chip c2" data-depth="26"><i /><div>쇼핑 앱 접속 이력<small>최근 30일 · 30~40대 여성</small></div></div>
+          <div className="float chip c2" data-depth="26"><i /><div>쇼핑 앱 이용 고객<small>최근 30일 · 30~40대 여성</small></div></div>
           <div className="float phone" data-depth="10">
             <div className="scr">
               <div className="bar"><i>T</i><div>SK텔레콤 제휴혜택알림</div></div>
@@ -144,7 +144,7 @@ export function PartnerStrip() {
                 {k === 'skt' && <span className="badge">추천</span>}
                 <div className="lg">{isPush ? <span className="pushlg">APP<span>PUSH</span></span> : <img src={b!.logo} alt={b!.name} />}</div>
                 <b>{isPush ? '6개+ 앱' : b!.members}</b>
-                <small>{isPush ? '카드·결제·리워드 앱' : `${b!.type} · 수신 동의 고객`}</small>
+                <small>{isPush ? '카드·결제·리워드 앱' : `${b!.type} · 광고 동의 고객`}</small>
               </button>
             )
           })}
