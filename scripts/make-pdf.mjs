@@ -19,7 +19,8 @@ const browsers = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
 ]
-const exe = browsers.find((p) => existsSync(p))
+// PDF_BROWSER 로 브라우저를 직접 지정할 수 있다 (Edge 업데이트 대기 중 인쇄가 막히면 Chrome으로)
+const exe = process.env.PDF_BROWSER ?? browsers.find((p) => existsSync(p))
 if (!exe) { console.error('Edge 또는 Chrome을 찾지 못했습니다.'); process.exit(1) }
 
 // 빌드 없이 개발 서버로 띄운다 (실행 중인 5180 서버와 겹치지 않는 포트)
