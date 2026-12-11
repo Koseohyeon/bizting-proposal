@@ -16,10 +16,12 @@ function fitSlides() {
     let pick = 0.5
     for (let z = 1.9; z >= 0.5; z -= 0.01) {
       w.style.zoom = String(z)
+      w.style.setProperty('--z', String(z))
       w.style.width = `${Math.min(2400, 2250 / z)}px`
       if (w.getBoundingClientRect().height <= avail) { pick = z; break }
     }
     w.style.zoom = String(pick)
+    w.style.setProperty('--z', String(pick))
     w.style.width = `${Math.min(2400, 2250 / pick)}px`
   })
   document.body.dataset.fit = 'done'

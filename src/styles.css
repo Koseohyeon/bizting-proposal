@@ -367,6 +367,10 @@ footer{background:var(--blue);color:#eaf0ff;font-size:12px;text-align:center;pad
   /* 내용 상자는 슬라이드 정중앙에 둔다(absolute+transform은 인쇄 때 쪽이 줄어들어 flex로). 배율은, 자동 맞춤 배율(zoom)로 키우거나 줄인다 */
   .hero,.sec,.contact{display:flex;align-items:center;justify-content:center}
   .hero > .wrap,.sec > .wrap,.contact > .wrap{flex:none;margin:0}
+  /* 섹션 머리(소제목·제목·설명)는 쪽 배율(--z)과 상관없이 모든 쪽에서 같은 크기로 (배율로 나눠 되돌린다) */
+  .sec .eyebrow{font-size:calc(19px / var(--z,1))}
+  .sec .h2{font-size:calc(64px / var(--z,1));line-height:1.28}
+  .sec .lead{font-size:calc(24px / var(--z,1));max-width:none}
   /* 쪽마다 오른쪽 위에 비즈팅 로고 */
   .hero::after,.sec::after{content:"";position:absolute;top:39px;right:66px;width:186px;height:50px;background:url('/assets/bizting_logo.png') no-repeat right center/contain}
   /* 레퍼런스: 대표 3건을 한 쪽에 3열로. 카드 안은 휴대폰 | 제목, 아래에 성과·스토리 */
