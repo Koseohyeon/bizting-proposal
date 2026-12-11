@@ -7,10 +7,19 @@ export const PRINT = new URLSearchParams(window.location.search).has('print')
 /** PDF 파일 이름(브라우저 'PDF로 저장' 기본 이름)과 문서 제목 */
 export const PDF_TITLE = '비즈팅 서비스 소개서'
 
-/** 'PDF 다운로드': 인쇄용 화면(?print&download)을 새 탭으로 열어 바로 'PDF로 저장' 창을 띄운다 */
+/** 사이트에 올려 둔 슬라이드 PDF (npm run pdf 가 public/ 에도 복사한다) */
+export const PDF_URL = './bizting-service-intro.pdf'
+
+/** 'PDF 다운로드': 미리 만든 PDF 파일을 바로 내려받는다.
+ *  (예전 방식인 새 탭 + 자동 인쇄 창은 맥 Safari에서 막히거나 탭이 바로 닫혀 쓰지 않는다) */
 export function downloadPdf() {
-  const url = `${window.location.pathname}?print&download`
-  if (!window.open(url, '_blank')) window.location.href = url
+  const a = document.createElement('a')
+  a.href = PDF_URL
+  a.download = `${PDF_TITLE}.pdf`
+  a.rel = 'noopener'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
 }
 
 /** 화면에 한 번 들어오면 true가 되는 훅 */
