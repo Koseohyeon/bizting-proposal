@@ -351,6 +351,8 @@ footer{background:var(--blue);color:#eaf0ff;font-size:12px;text-align:center;pad
   .pnet-total b{font-size:68px}
   *{animation:none!important;transition:none!important}
   .rv{opacity:1!important;transform:none!important}
+  /* 맥 미리보기는 크롬 PDF의 흐린 그림자(soft mask)를 회색 상자로 그린다 → PDF에서는 그림자·흐림 효과를 모두 뺀다 */
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
   .sim-media .lb small{display:none}
   .contact button.btn{display:none}
   .case,.mc,.tile,.chcol,.pm,.pmom,.pc,.ri,.mode,.arch,.outcome > div,.ao,.chwhy > div,.sim{break-inside:avoid}
