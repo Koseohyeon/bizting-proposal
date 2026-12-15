@@ -70,7 +70,7 @@ try {
   if (!pdf.result) throw new Error(JSON.stringify(pdf.error))
   writeFileSync(out, Buffer.from(pdf.result.data, 'base64'))
   // 사이트의 'PDF 다운로드' 버튼이 내려주는 파일도 같이 갱신 (배포 시 함께 올라간다)
-  if (!process.argv[2]) writeFileSync(join(root, 'public', 'bizting-service-intro.pdf'), Buffer.from(pdf.result.data, 'base64'))
+  if (!process.argv[2]) writeFileSync(join(root, 'src', 'assets', 'bizting-service-intro.pdf'), Buffer.from(pdf.result.data, 'base64'))
   ws.close()
   ok = existsSync(out)
 } catch (e) {

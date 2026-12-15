@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react'
 import { BRANDS, type MediaKey } from '../data'
+import pdfFile from '../assets/bizting-service-intro.pdf?url'
 
 /** 주소 끝에 ?print 를 붙이면 애니메이션 없이 모든 요소를 최종 상태로 보여 준다 (PDF 저장용) */
 export const PRINT = new URLSearchParams(window.location.search).has('print')
@@ -7,8 +8,9 @@ export const PRINT = new URLSearchParams(window.location.search).has('print')
 /** PDF 파일 이름(브라우저 'PDF로 저장' 기본 이름)과 문서 제목 */
 export const PDF_TITLE = '비즈팅 서비스 소개서'
 
-/** 사이트에 올려 둔 슬라이드 PDF (npm run pdf 가 public/ 에도 복사한다) */
-export const PDF_URL = './bizting-service-intro.pdf'
+/** 사이트에서 내려받는 슬라이드 PDF (npm run pdf 가 src/assets 에도 복사한다) */
+// src/assets 에서 import 하면 빌드 때 파일 이름에 내용 해시가 붙는다 → PDF를 고치면 주소가 바뀌어 사파리 등이 예전 PDF를 다시 쓰지 않는다
+export const PDF_URL = pdfFile
 
 /** 'PDF 다운로드': 미리 만든 PDF 파일을 바로 내려받는다.
  *  (예전 방식인 새 탭 + 자동 인쇄 창은 맥 Safari에서 막히거나 탭이 바로 닫혀 쓰지 않는다) */
